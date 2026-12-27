@@ -1,0 +1,304 @@
+{
+ "title": "Try it",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "spring_1",
+   "spring_2",
+   "spring_3",
+   "spring_4",
+   "spring_5",
+   "spring_6",
+   "spring_7",
+   "spring_8"
+  ],
+  "standIns": {
+   "spring_1": [],
+   "spring_2": [],
+   "spring_3": [],
+   "spring_4": [],
+   "spring_5": [],
+   "spring_6": [],
+   "spring_7": [],
+   "spring_8": [],
+   "base_front_r": [],
+   "base_front_l": []
+  }
+ },
+ "joints": {
+  "lift_plate_left": {
+   "spring": "4 * 0.165 N/mm",
+   "rest": "12.1 mm",
+   "damping": "0.05 N·s/mm"
+  },
+  "lift_plate_right": {
+   "spring": "4 * 0.165 N/mm",
+   "rest": "12.1 mm",
+   "damping": "0.05 N·s/mm"
+  }
+ },
+ "props": {
+  "book_l": {
+   "mass": "650 g",
+   "material": "paper",
+   "at": [
+    "-120 mm",
+    "-470 mm",
+    "15 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "205 mm",
+      "290 mm",
+      "28 mm"
+     ],
+     "color": "#efe6d0",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "210 mm",
+      "296 mm",
+      "2 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "-14 mm"
+     ],
+     "color": "#6b2e22",
+     "finish": "fabric"
+    }
+   ]
+  },
+  "book_r": {
+   "mass": "350 g",
+   "material": "paper",
+   "at": [
+    "120 mm",
+    "-470 mm",
+    "7 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "205 mm",
+      "290 mm",
+      "12 mm"
+     ],
+     "color": "#f2ead6",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "210 mm",
+      "296 mm",
+      "2 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "-6 mm"
+     ],
+     "color": "#6b2e22",
+     "finish": "fabric"
+    }
+   ]
+  }
+ },
+ "grips": {
+  "handle": {
+   "kind": "edge",
+   "at": [
+    0,
+    "-233 mm",
+    "128 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    -0.2
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "book_l": {
+   "kind": "edge",
+   "at": [
+    0,
+    "-145 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0.3
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "book_r": {
+   "kind": "edge",
+   "at": [
+    0,
+    "-145 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0.3
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "25 deg",
+   "12 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "290 mm"
+  ],
+  "span": "1350 mm"
+ },
+ "scenes": [
+  {
+   "title": "Skanowanie rozkładówki",
+   "duration": "14 s",
+   "expect": [
+    "book_l on plate_left",
+    "book_r on plate_right",
+    "design stays upright"
+   ],
+   "inputs": [
+    "plate_left.xsize >= 200 mm",
+    "lid.zmin >= 105 mm"
+   ],
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "1.2 s",
+     "drive": "lid_hinge",
+     "to": "92 deg",
+     "grip": "handle",
+     "button": "Otwórz szybę"
+    },
+    {
+     "t": "2.3 s",
+     "for": "1.6 s",
+     "carry": "book_r",
+     "lift": "60 mm",
+     "to": [
+      "plate_right.xmin + 108 mm",
+      0,
+      "plate_right.zmax + 9 mm"
+     ],
+     "button": "Połóż książkę"
+    },
+    {
+     "t": "4.2 s",
+     "for": "1.6 s",
+     "carry": "book_l",
+     "lift": "60 mm",
+     "to": [
+      "plate_left.xmax - 108 mm",
+      0,
+      "plate_left.zmax + 17 mm"
+     ]
+    },
+    {
+     "t": "6.2 s",
+     "for": "0.3 s",
+     "drive": "latch_lift",
+     "to": "28 deg",
+     "hold": "0.9 s",
+     "button": "Zwolnij hak i dociśnij szybą"
+    },
+    {
+     "t": "6.6 s",
+     "for": "1.4 s",
+     "drive": "lid_hinge",
+     "to": 0,
+     "grip": "handle",
+     "hold": "0.6 s"
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.4 s",
+     "change": "diffuser_l",
+     "glow": 1,
+     "button": "Skanuj"
+    },
+    {
+     "t": "8.6 s",
+     "for": "0.4 s",
+     "change": "diffuser_r",
+     "glow": 1
+    },
+    {
+     "t": "8.6 s",
+     "for": "1.5 s",
+     "camera": {
+      "from": [
+       "10 deg",
+       "38 deg"
+      ],
+      "at": [
+       0,
+       0,
+       "220 mm"
+      ],
+      "span": "1200 mm"
+     }
+    },
+    {
+     "t": "10.6 s",
+     "for": "0.4 s",
+     "change": "diffuser_l",
+     "glow": 0
+    },
+    {
+     "t": "10.6 s",
+     "for": "0.4 s",
+     "change": "diffuser_r",
+     "glow": 0
+    },
+    {
+     "t": "11.6 s",
+     "for": "1.4 s",
+     "drive": "lid_hinge",
+     "to": "92 deg",
+     "grip": "handle",
+     "button": "Otwórz ponownie"
+    }
+   ]
+  }
+ ],
+ "magnets": {
+  "magnet_r": {
+   "grade": "N38"
+  },
+  "magnet_l": {
+   "grade": "N38"
+  }
+ }
+}

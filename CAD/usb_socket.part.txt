@@ -1,0 +1,19 @@
+partdown 3
+part "Płytka gniazda USB" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f6b3a"
+  made by solder
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // rough: board 18 x 34 mm with a USB-A socket and a screw terminal, drawn as blocks.
+  sketch board_plan on xy(644 mm) { board = rect(34 mm, 18 mm, center: [2 mm, 84 mm]) }
+  board = extrude(board_plan, 1.6 mm)
+  sketch port_plan on xy(645.6 mm) { port = rect(19 mm, 13.2 mm, center: [11.5 mm, 84 mm]) }
+  port = extrude(port_plan, 7 mm)
+  sketch terminal_plan on xy(645.6 mm) { terminal = rect(8 mm, 10.2 mm, center: [-10 mm, 84 mm]) }
+  terminal = extrude(terminal_plan, 10 mm)
+  color port.right "#b8bcc2"
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

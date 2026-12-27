@@ -1,0 +1,44 @@
+partdown 3
+part "Zacisk tylny szyby z zawiasem" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  param strut_y = 45 mm in 40..57 mm "Górne mocowanie siłownika (Y): 240 mm minus zmierzona długość"
+
+  // why: soft foam gaskets press the glass; screws bottom out on steel sleeves in the wall, so they never press the glass.
+  // why: rear jaw starts at y=164 so its corner clears the rising cradle plates as the lid opens.
+  // Lower jaw under the glass's rear edge (12 mm) and side (18 mm).
+  sketch jaw_plan on xy(140.5 mm) { jaw = polygon([[150 mm, 164 mm], [282 mm, 164 mm], [282 mm, 30 mm], [316 mm, 30 mm], [316 mm, 190 mm], [150 mm, 190 mm]], corner: 3 mm) }
+  jaw = extrude(jaw_plan, 6 mm)
+  // Wall beside the glass edge; its top is the stop for the cap.
+  sketch wall_plan on xy(146.5 mm) { wall = polygon([[150 mm, 176.5 mm], [300.5 mm, 176.5 mm], [300.5 mm, 30 mm], [316 mm, 30 mm], [316 mm, 190 mm], [150 mm, 190 mm]], corner: 3 mm) }
+  wall = extrude(wall_plan, 11 mm)
+  // Hinge tongue between the hinge block's cheeks, M5 pivot at y=200 z=170.
+  sketch tongue_plan on yz(194 mm) { tongue = rect(18 mm, 25 mm, corner: 2 mm, center: [191 mm, 157.5 mm]) + circle(r: 7 mm, center: [200 mm, 170 mm]) }
+  tongue = extrude(tongue_plan, 12 mm)
+  sketch pin_plan on yz { pin = circle(d: 5.3 mm, center: [200 mm, 170 mm]) }
+  pin_hole = cut(pin_plan)
+  // Boss for the gas strut's upper eye (M6 insert).
+  sketch boss_plan on yz(316 mm) { boss = circle(d: 14 mm, center: [strut_y, 152 mm]) }
+  boss = extrude(boss_plan, 5 mm)
+  frame boss_face = place(origin: [321 mm, strut_y, 152 mm], z: [1, 0, 0], x: [0, 1, 0])
+  strut_insert = hole(boss_face, at: [0, 0], d: 8 mm, depth: 14 mm)
+  // why: tongue for the side bar of the front corner clamp. The four clamps and the handle bolt into one closed frame, so the glass is held by walls all round and not by gasket friction alone.
+  sketch tongue_bar_plan on xy(140.5 mm) { bar = rect(7.5 mm, 52 mm, corner: 1 mm, center: [304.25 mm, 14 mm]) }
+  bar_tongue = extrude(tongue_bar_plan, 17 mm)
+  sketch bar_insert_plan on yz(308 mm) { ways = circle(d: 5.6 mm, center: [-3 mm, 149 mm]) + circle(d: 5.6 mm, center: [19 mm, 149 mm]) }
+  bar_inserts = cut(bar_insert_plan, depth: 6.6 mm)
+  // Steel sleeves (6 × 11 mm) through the wall, M4 inserts in the jaw below them.
+  frame wall_top = place(origin: [0, 0, 157.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sleeves = hole(wall_top, at: [[165 mm, 183.25 mm], [240 mm, 183.25 mm], [290 mm, 183.25 mm], [308.25 mm, 66 mm], [308.25 mm, 110 mm]], d: 6.2 mm, depth: 11 mm)
+  frame jaw_top = place(origin: [0, 0, 146.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  inserts = hole(jaw_top, at: [[165 mm, 183.25 mm], [240 mm, 183.25 mm], [290 mm, 183.25 mm], [308.25 mm, 66 mm], [308.25 mm, 110 mm]], d: 5.6 mm, depth: 6 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+  frame hinge = place(origin: [0, 200 mm, 170 mm], z: [-1, 0, 0], x: [0, 1, 0])
+  frame strut_r = place(origin: [325 mm, strut_y, 152 mm], z: [1, 0, 0], x: [0, 1, 0])
+  frame strut_l = place(origin: [-325 mm, strut_y, 152 mm], z: [1, 0, 0], x: [0, 1, 0])
+}

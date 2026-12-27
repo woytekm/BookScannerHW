@@ -1,0 +1,18 @@
+Blok;Oznaczenie;Ilość na płytkę;Ilość razem;Część;Obudowa / footprint;Gdzie kupić;Cena orientacyjna (zł, brutto);Uwagi
+Lampa;D1-D16;16;32 (+8 zapasu);LED biała 2835, 5000 K, CRI ≥ 90, na min. 100 mA (np. 0,5 W), Vf ≈ 2,8-3,0 V;LED_PLCC_2835_Handsoldering;Allegro (szukaj „2835 CRI90 5000K”), TME;0,10-2,00 / szt.;Przed zamówieniem płytek sprawdź w karcie katalogowej, które pole to katoda (w footprincie: duże pole = katoda)
+Lampa;R1-R16;16;32 (+8);Rezystor 33 Ω 1 % 0,25 W;1206;TME, Allegro (zestaw 1206);0,05 / szt.;Moc w rezystorze ok. 0,14 W
+Lampa;F1;1;2;Bezpiecznik polimerowy PTC, Ihold 2 A (Bourns MF-MSMF200/8X);1812;TME;1,50 / szt.;Chroni przewód i płytkę przy zwarciu
+Lampa;J1;1;2;Złącze śrubowe 2-pin 5,08 mm (np. Phoenix MKDS 1,5/2-5,08 lub zamiennik);THT 5,08 mm;TME, Allegro;1,00 / szt.;Lutowane od spodu płytki, przyjmuje 0,75 mm²
+Lampa;PCB;1;2 (min. zamówienie 5);Płytka FR4 1,6 mm, 2 warstwy, 180 × 48 mm;Gerber: lampa_led_gerber_JLCPCB.zip;JLCPCB / PCBWay;≈ 40-60 za 5 szt. + wysyłka;Miedź 1 oz wystarczy, 2 oz lepiej odprowadza ciepło
+USB;F1;1;1;Bezpiecznik polimerowy PTC, Ihold 2 A, ≥ 6 V (np. Bourns MF-MSMF200);1812;TME;1,50;
+USB;J1;1;1;Złącze śrubowe 2-pin 5,08 mm;THT 5,08 mm;TME, Allegro;1,00;
+USB;J2;1;1;Gniazdo USB-A do druku, kątowe (Molex 67643 lub zgodny rozstaw);THT;TME;3,00;Jeśli kupisz zamiennik, sprawdź rozstaw pinów i nóżek obudowy z footprintem
+USB;PCB;1;1 (min. 5);Płytka FR4 1,6 mm, 2 warstwy, 18 × 34 mm;Gerber: usb_telefon_gerber_JLCPCB.zip;JLCPCB / PCBWay;≈ 10 za 5 szt. + wysyłka;Można zamówić razem z płytką lampy
+Zasilanie;PSU;-;1;Zasilacz MeanWell LRS-50-5 (5 V, 10 A);-;TME, Maritex, Allegro;≈ 60;Obciążenie ok. 3,6 A (2 lampy + telefon)
+Zasilanie;IEC;-;1;Gniazdo IEC C14 z wyłącznikiem i oprawką bezpiecznika 5×20;-;TME, Allegro;≈ 10-15;Bezpiecznik 1 A zwłoczny (T)
+Zasilanie;-;-;1;Bezpiecznik 5×20 mm 1 A T;-;TME, Allegro;0,50;
+Zasilanie;F_L, F_P;-;2;Bezpiecznik płytkowy samochodowy mini 2 A + oprawka na przewód;-;Allegro, sklep motoryzacyjny;≈ 5 / kpl.;W przewodzie +5 V każdej lampy, tuż przy zacisku +V zasilacza
+Zasilanie;F_USB;-;1;Bezpiecznik płytkowy samochodowy mini 3 A + oprawka na przewód;-;Allegro, sklep motoryzacyjny;≈ 5 / kpl.;W przewodzie +5 V do USB, tuż przy zacisku +V zasilacza
+Zasilanie;-;-;5 m;Przewód 2×0,75 mm² (OMY/LiYY), czerwony/czarny lub dwużyłowy;-;Allegro, sklep elektryczny;≈ 2-3 / m;3 osobne przewody: lampa L, lampa P, USB
+Zasilanie;-;-;1;Przewód 3×0,75 mm² + kabel zasilający IEC C13;-;Allegro;≈ 10;Wewnątrz skrzynki od gniazda IEC do zasilacza, PE do zacisku FG i do obu profili alu (końcówki oczkowe)
+Telefon;-;-;1;Kabel USB-A → USB-C (lub micro-USB, zależnie od telefonu), ok. 0,5 m, kątowy;-;Allegro;≈ 15;

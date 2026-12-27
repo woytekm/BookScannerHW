@@ -1,0 +1,59 @@
+partdown 3
+part "Wysięgnik" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 3, infill: 15)
+  or made by print(walls: 3, infill: 15), material "PETG"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // why: one printed arc at a fixed height (user's choice), printed lying on its side so the layers run along the arc.
+  param half_w = 22 mm in 20..26 mm "Połowa grubości"
+
+  sketch side on yz {
+    arc_body = path([322 mm, 360 mm], line([322 mm, 565 mm]), arc([203 mm, 684 mm], radius: 119 mm, way: ccw), arc([40 mm, 663 mm], radius: 643 mm, way: ccw), line([40 mm, 632 mm]), line([203 mm, 632 mm]), arc([278 mm, 557 mm], radius: 75 mm, way: cw), line([278 mm, 360 mm]))
+    // why: the struts push the lid open past 80 deg; this nose stops it at 92 deg, before the front clamps reach the arm.
+    nose = path([282 mm, 425 mm], arc([204 mm, 482 mm], through: [254 mm, 466 mm]), line([204 mm, 514 mm]), arc([282 mm, 548 mm], through: [252 mm, 521 mm]))
+    // why: ear for the hold-open latch, level with the loop on the handle, so a pull on the glass keeps the latch engaged.
+    latch_ear = circle(d: 20 mm, center: [266 mm, 580 mm]) + rect(18 mm, 20 mm, center: [275 mm, 580 mm])
+    window_a = polygon([[139 mm, 645 mm], [184 mm, 645 mm], [184 mm, 663 mm], [139 mm, 663 mm]], corner: 7 mm)
+    window_b = polygon([[194 mm, 645 mm], [210 mm, 645 mm], [244 mm, 632 mm], [257 mm, 640 mm], [246 mm, 655 mm], [218 mm, 665 mm], [194 mm, 665 mm]], corner: 6 mm)
+    window_c = polygon([[266 mm, 478 mm], [266 mm, 514 mm], [220 mm, 503 mm], [220 mm, 490 mm]], corner: 5 mm)
+    outline = round(arc_body + nose + latch_ear, 4 mm) - window_a - window_b - window_c
+  }
+  body = extrude(side, 2 * half_w, both: true)
+  soft_edge = chamfer(edges(body.start + body.end, body.sides), 1.6 mm)
+
+  // Pocket for the hidden profile: 228 mm of grip.
+  sketch pocket_plan on xy(588 mm) { pocket = rect(30.4 mm, 30.4 mm, corner: 0.5 mm, center: [0, 300 mm]) }
+  profile_pocket = cut(pocket_plan, depth: 240 mm)
+  // Cable way: chamber over the profile, then a tunnel along the arc to the USB pocket.
+  sketch chamber_plan on xy(601 mm) { chamber = rect(16 mm, 20 mm, corner: 2 mm, center: [0, 298 mm]) }
+  chamber = cut(chamber_plan, depth: 15 mm)
+  tunnel = cut(along: spline([[0, 299 mm, 594 mm], [0, 281 mm, 641 mm], [0, 240 mm, 667 mm], [0, 190 mm, 673 mm], [0, 142 mm, 671.5 mm], [0, 122 mm, 666.5 mm], [0, 105 mm, 655 mm]]), d: 8 mm)
+
+  // why: box for the user's 18 x 34 mm USB board, hidden in the arm; it opens on the left side under a cover.
+  sketch usb_plan on yz(half_w - 3 mm) { pocket = rect(42 mm, 20 mm, corner: 2 mm, center: [92 mm, 651 mm]) }
+  usb_pocket = cut(usb_plan, depth: 2 * half_w)
+  sketch cover_plan on yz(2.4 mm - half_w) { cover = rect(62 mm, 25 mm, corner: 4 mm, center: [92 mm, 650.5 mm]) }
+  cover_seat = cut(cover_plan, depth: 4 mm)
+  frame port_face = place(origin: [half_w, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  sketch port_plan on port_face { port = rect(14.4 mm, 7.6 mm, corner: 0.5 mm, center: [84 mm, 649.4 mm]) }
+  port = cut(port_plan, depth: 6 mm)
+  frame left_face = place(origin: [-half_w, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  cover_inserts = hole(left_face, at: [[66 mm, -650.5 mm], [118 mm, -650.5 mm]], d: 4.2 mm, depth: 10 mm)
+
+  // M6 screws into T-nuts in the profile's side slots.
+  column_screws_r = hole(port_face, at: [[300 mm, 385 mm], [300 mm, 470 mm], [300 mm, 562 mm]], d: 6.4 mm, depth: 9 mm, counterbore_d: 12 mm, counterbore_depth: 2 mm)
+  // why: a 0.4 mm skin is left over the pocket on the left, so its ceiling bridges cleanly in print; the screws break through it.
+  column_screws_l = hole(left_face, at: [[300 mm, -385 mm], [300 mm, -470 mm], [300 mm, -562 mm]], d: 6.4 mm, depth: 6.4 mm, counterbore_d: 12 mm, counterbore_depth: 2 mm)
+  // Latch pivot (M5 right through) and the M4 screw that stops the latch from hanging too low.
+  latch_pivot = hole(left_face, at: [[266 mm, -580 mm]], d: 5.3 mm, counterbore_d: 10.5 mm, counterbore_depth: 5 mm)
+  latch_stop = hole(port_face, at: [[284 mm, 603 mm]], d: 5.6 mm, depth: 7 mm)
+  // M4 inserts for the phone frame, from below.
+  frame belly = place(origin: [0, 0, 632 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame_inserts = hole(belly, at: [[-13 mm, -52 mm], [13 mm, -52 mm], [-13 mm, -109 mm], [13 mm, -109 mm]], d: 5.6 mm, depth: 7.5 mm)
+  frame print_bed = place(body.end, at: [180 mm, 520 mm])
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

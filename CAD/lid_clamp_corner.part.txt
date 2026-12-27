@@ -1,0 +1,39 @@
+partdown 3
+part "Zacisk narożny szyby" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  // Front corner: foam gaskets press the glass, the walls and the two bars keep it from sliding out.
+  sketch jaw_plan on xy(140.5 mm) { jaw = polygon([[262 mm, -239.5 mm], [316 mm, -239.5 mm], [316 mm, -190 mm], [282 mm, -190 mm], [282 mm, -206 mm], [262 mm, -206 mm]], corner: 3 mm) }
+  jaw = extrude(jaw_plan, 6 mm)
+  sketch wall_plan on xy(146.5 mm) { wall = polygon([[262 mm, -239.5 mm], [316 mm, -239.5 mm], [316 mm, -190 mm], [300.5 mm, -190 mm], [300.5 mm, -224.5 mm], [262 mm, -224.5 mm]], corner: 3 mm) }
+  wall = extrude(wall_plan, 11 mm)
+  // why: bars to the rear clamp and to the handle close the frame around the glass, so pulling the handle should not draw the glass out. They sit outside the glass.
+  sketch bar_plan on xy(140.5 mm) {
+    side_bar = rect(11 mm, 182 mm, center: [310.5 mm, -104 mm])
+    side_lap = rect(7.8 mm, 49.8 mm, center: [312.1 mm, 4.9 mm])
+    front_bar = rect(168.5 mm, 11 mm, center: [185.75 mm, -234 mm])
+    front_lap = rect(44.8 mm, 7.3 mm, center: [87.6 mm, -235.85 mm])
+    bars = round(side_bar + side_lap + front_bar + front_lap, 1 mm)
+  }
+  bars = extrude(bar_plan, 17 mm)
+  frame side_face = place(origin: [316 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  side_screws = hole(side_face, at: [[-3 mm, 149 mm], [19 mm, 149 mm]], d: 4.5 mm, depth: 9 mm, counterbore_d: 8 mm, counterbore_depth: 4 mm)
+  frame front_face = place(origin: [0, -239.5 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  front_screws = hole(front_face, at: [[75 mm, 149 mm], [91 mm, 149 mm]], d: 4.5 mm, depth: 9 mm, counterbore_d: 8 mm, counterbore_depth: 4 mm)
+  frame wall_top = place(origin: [0, 0, 157.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sleeves = hole(wall_top, at: [[275 mm, -232 mm], [308.25 mm, -205 mm]], d: 6.2 mm, depth: 11 mm)
+  frame jaw_top = place(origin: [0, 0, 146.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  inserts = hole(jaw_top, at: [[275 mm, -232 mm], [308.25 mm, -205 mm]], d: 5.6 mm, depth: 6 mm)
+
+  // why: user chose magnetic catches: a Ø12 pot magnet in the jaw's underside, outside the glass, holds the closed lid down against the cradle springs.
+  magnet_pocket = hole(jaw.start, at: [[291 mm, -228 mm, 140.5 mm]], d: 12.3 mm, depth: 4.6 mm)
+  // Heat-set M3 insert above the pocket for the magnet's countersunk screw.
+  frame pocket_ceiling = place(origin: [291 mm, -228 mm, 145.1 mm], z: [0, 0, -1], x: [1, 0, 0])
+  magnet_insert = hole(pocket_ceiling, at: [0, 0], d: 4 mm, depth: 6 mm)
+
+  frame print_bed = place(origin: [200 mm, -120 mm, 140.5 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

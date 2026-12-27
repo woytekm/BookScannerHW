@@ -1,0 +1,24 @@
+partdown 3
+part "Zawias szyby" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // Stands on the hidden beam, 2 M6 screws into T-nuts in its top slot.
+  sketch flange_plan on xy(70 mm) { flange = rect(50 mm, 30 mm, corner: 3 mm, center: [200 mm, 197 mm]) }
+  flange = extrude(flange_plan, 7 mm)
+  // Cheeks taper towards an M5 pivot at y=200, z=170.
+  sketch cheek_plan on yz(185 mm) { cheek = path([182 mm, 70 mm], line([212 mm, 70 mm]), line([212 mm, 170 mm]), arc([192 mm, 170 mm], radius: 10 mm, way: ccw), line([192 mm, 122 mm])) }
+  cheeks = extrude(cheek_plan, 30 mm)
+  flange_screws = hole(flange.end, at: [[179.5 mm, 197 mm], [220.5 mm, 197 mm]], d: 6.4 mm)
+  sketch slot_plan on yz(207 mm) { slot = rect(40 mm, 60 mm, corner: 3 mm, center: [201 mm, 170 mm]) }
+  tongue_slot = cut(slot_plan, depth: 14 mm)
+  sketch pin_plan on yz { pin = circle(d: 5.3 mm, center: [200 mm, 170 mm]) }
+  pin_hole = cut(pin_plan)
+  frame print_bed = place(origin: [200 mm, 212 mm, 110 mm], z: [0, 1, 0], x: [1, 0, 0])
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

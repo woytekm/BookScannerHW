@@ -1,0 +1,13 @@
+partdown 3
+part "Sprężyna naciskowa" {
+  material "1018 steel"
+  color "#9aa0a6"
+  bought
+  // rough: drawn at its shortest working length (17 mm, plate fully down) so it stays inside the piston over the whole travel.
+  // why: 0.15-0.18 N/mm, so the plates should not push the closed glass open. User's choice: wider and shorter than the first Ø12 x 120 mm.
+  designation "Sprężyna naciskowa 0,15–0,18 N/mm: drut 1,0 mm, Ø zewn. 20 mm, L0 71 mm, 9 zwojów czynnych (11 z końcowymi), końce zamknięte"
+
+  coil = tube(along: helix(d: 19 mm, pitch: 1.4 mm, turns: 11), d: 1 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

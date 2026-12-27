@@ -1,0 +1,12 @@
+partdown 3
+part "Płytka LED" {
+  material "FR4" (density: 1850 kg/m3)
+  color "#1f6b3a"
+  made by solder
+  // rough: board outline 180 x 48; LEDs, resistors and connector not drawn.
+
+  sketch plan on xz { board = rect(48 mm, 1.6 mm, center: [352.59 mm, 330.73 mm], turn: -65.4 deg) }
+  board = extrude(plan, 180 mm, both: true)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

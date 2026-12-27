@@ -1,0 +1,13 @@
+partdown 3
+part "Oprawka bezpiecznika nożowego" {
+  material "PA66" (density: 1140 kg/m3)
+  color "#26282c"
+  bought
+  // rough: simplified body; size varies by maker, measure before printing the rack.
+  designation "Oprawka przewodowa bezpiecznika nożowego mini, przewód min. 0,75 mm² (z bezpiecznikiem: 2 × 2 A, 1 × 3 A)"
+  mass 8 g
+
+  sketch plan on xy { body = rect(34 mm, 11 mm, corner: 2 mm) }
+  body = extrude(plan, 20 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

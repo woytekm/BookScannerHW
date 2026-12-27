@@ -1,0 +1,15 @@
+partdown 3
+part "Śruba ogranicznika płyty" {
+  material "1018 steel"
+  color "#9aa0a6"
+  bought
+  designation "Śruba imbusowa ISO 4762 M4 × 60 mm"
+
+  // Tip at z=0, head hanging below.
+  sketch shank_plan on xy { shank = circle(d: 4 mm) }
+  shank = extrude(shank_plan, 60 mm, down: true)
+  sketch head_plan on xy(-60 mm) { head = circle(d: 7 mm) }
+  head = extrude(head_plan, 4 mm, down: true)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

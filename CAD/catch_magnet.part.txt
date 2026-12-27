@@ -1,0 +1,15 @@
+partdown 3
+part "Magnes w obudowie Ø12" {
+  material "Neodymium magnet in steel cup" (density: 7500 kg/m3)
+  color "#9aa0a6"
+  bought
+  // why: user chose magnetic catches; a stock pot magnet, sized so the handle still opens the lid easily.
+  designation "Magnes neodymowy w obudowie stalowej Ø12 × 4,5 mm, otwór stożkowy M3, udźwig ok. 3,5 kg"
+
+  // Face flush with the clamp's underside at z=140.5, 1 mm above the steel strike.
+  sketch plan on xy(140.5 mm) { cup = circle(d: 12 mm, center: [291 mm, -228 mm]) }
+  cup = extrude(plan, 4.5 mm)
+  screw_seat = hole(cup.start, at: [[291 mm, -228 mm, 140.5 mm]], d: 3.4 mm, countersink_d: 6.5 mm)
+
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

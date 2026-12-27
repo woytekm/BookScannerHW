@@ -1,0 +1,84 @@
+partdown 3
+part "Spód, przód" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PETG"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // why: the joint to the rear part is at y=72 so both parts fit a 340 x 320 mm bed.
+  // why: user wanted fewer profiles; the base stands on the table, so open ribs are enough and it needs no aluminium.
+  param rib_h = 18 mm in 14..30 mm "Wysokość żeber"
+  param rib_w = 4 mm in 3.2..8 mm "Grubość żeber"
+  param sleeve_h = 62 mm in 50..64 mm "Wysokość tulei"
+  param bore = 26 mm in 25.8..26.6 mm "Średnica tulei (wewn.)"
+
+  param seat_z = 92 mm in 84..98 mm "Wysokość gniazda sprężyny (niżej = słabszy docisk)"
+
+  sketch plan on xy(36 mm) {
+    rim = polygon([[0, -215 mm], [320 mm, -215 mm], [320 mm, 72 mm], [0, 72 mm]], corner: [0, 45 mm, 0, 0]) - polygon([[6 mm, -209 mm], [314 mm, -209 mm], [314 mm, 66 mm], [6 mm, 66 mm]], corner: [6 mm, 39 mm, 6 mm, 6 mm])
+    arc_front = stroke([35 mm, -130 mm], arc([195 mm, -130 mm], through: [115 mm, -96 mm]), width: rib_w)
+    arc_side = stroke([195 mm, -130 mm], arc([316 mm, 20 mm], through: [276 mm, -72 mm]), width: rib_w)
+    arc_in = stroke([195 mm, -130 mm], arc([30 mm, 69 mm], through: [140 mm, -8 mm]), width: rib_w)
+    arc_out = stroke([35 mm, -130 mm], arc([270 mm, 69 mm], through: [122 mm, -2 mm]), width: rib_w)
+    to_front = stroke([[35 mm, -130 mm], [35 mm, -211 mm]], width: rib_w)
+    to_centre = stroke([[35 mm, -130 mm], [4 mm, -130 mm]], width: rib_w)
+    to_stop = stroke([195 mm, -130 mm], arc([235 mm, -190 mm], through: [206 mm, -168 mm]), width: rib_w)
+    pads = circle(d: 26 mm, center: [297 mm, -186 mm]) + circle(d: 26 mm, center: [23 mm, -199 mm])
+    seats = circle(d: 33 mm, center: [35 mm, -130 mm]) + circle(d: 33 mm, center: [195 mm, -130 mm])
+    fixings = circle(d: 26 mm, center: [150 mm, -198 mm])
+    outline = rim + arc_front + arc_side + arc_in + arc_out + to_front + to_centre + to_stop + pads + seats + fixings
+  }
+  ribs = extrude(plan, rib_h)
+
+  // Guide sleeves for the cradle's pistons; the spring stands on a pillar inside.
+  sketch sleeve_plan on xy(36 mm) { sleeves = circle(d: 33 mm, center: [35 mm, -130 mm]) + circle(d: 33 mm, center: [195 mm, -130 mm]) }
+  sleeves = extrude(sleeve_plan, sleeve_h)
+  guides = hole(sleeves.end, at: [[35 mm, -130 mm], [195 mm, -130 mm]], d: bore, depth: sleeve_h - 5 mm)
+  mouths = chamfer(edges(sleeves.end, guides.wall), 1 mm)
+
+  // why: the springs are short and wide (Ø20 x 71 mm) while the plate travels 40 mm, so each stands on a pillar that the hollow piston slides over.
+  sketch pillar_plan on xy(40 mm) { pillars = circle(d: 20.6 mm, center: [35 mm, -130 mm]) + circle(d: 20.6 mm, center: [195 mm, -130 mm]) }
+  pillars = extrude(pillar_plan, seat_z - 40 mm)
+  // why: the pillar's rim carries the Ø20 spring's last coil (Ø18 inside); this peg keeps it centered.
+  sketch peg_plan on pillars.end { pegs = circle(d: 16.4 mm, center: [35 mm, -130 mm]) + circle(d: 16.4 mm, center: [195 mm, -130 mm]) }
+  pegs = extrude(peg_plan, 6 mm)
+  peg_edge = chamfer(edges(pegs.end, pegs.sides), 1.5 mm)
+
+  // why: a push on the open lid or the arm tips the scanner backward about its rear feet, so the wood screws that hold it to the table sit at the front, where they have the longest lever.
+  sketch fixing_plan on xy(54 mm) { way = circle(d: 5 mm, center: [150 mm, -198 mm]) }
+  table_screw = cut(fixing_plan, depth: 20 mm)
+  sketch fixing_head_plan on xy(54 mm) { head = circle(d: 14 mm, center: [150 mm, -198 mm]) }
+  table_head = cut(fixing_head_plan, depth: 8 mm)
+
+  // why: stop tower for the cradle plate: the head of the plate's hanging M4 screw meets this ceiling at the top of the travel.
+  sketch tower_plan on xy(36 mm) { tower = circle(d: 17 mm, center: [115 mm, -96 mm]) }
+  stop_tower = extrude(tower_plan, 58.6 mm)
+  sketch tower_bore_plan on xy(86.6 mm) { bore = circle(d: 10 mm, center: [115 mm, -96 mm]) }
+  stop_bore = cut(tower_bore_plan, depth: 60 mm)
+  sketch tower_hole_plan on xy(100 mm) { way = circle(d: 5 mm, center: [115 mm, -96 mm]) }
+  stop_way = cut(tower_hole_plan, depth: 20 mm)
+
+  // why: sets the glass height (z=148) so pages always lie in one focus plane.
+  sketch stop_plan on xy(36 mm) { stop = rect(20 mm, 18 mm, corner: 5 mm, center: [235 mm, -187 mm]) }
+  stop = extrude(stop_plan, 112 mm)
+  stop_round = fillet(edges(stop.end, stop.sides), 1.5 mm)
+
+  // Catch post: reaches forward under the corner clamp; its 45 degree underside prints without supports.
+  sketch catch_plan on yz(291 mm) { side = polygon([[-213 mm, 36 mm], [-190 mm, 36 mm], [-190 mm, 137.5 mm], [-239 mm, 137.5 mm], [-239 mm, 125 mm], [-213 mm, 99 mm]], corner: [0, 0, 5 mm, 3 mm, 3 mm, 12 mm]) }
+  catch = extrude(catch_plan, 32 mm, both: true)
+  frame head_top = place(origin: [291 mm, -228 mm, 137.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  strike_insert = hole(head_top, at: [0, 0], d: 4 mm, depth: 6 mm)
+
+  // M5 bolts: 2 to the other front half, 3 to the rear part. M4 inserts for the feet.
+  frame centre_face = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  centre_bolts = hole(centre_face, at: [[-90 mm, -45 mm], [40 mm, -45 mm]], d: 5.4 mm, depth: 9 mm)
+  frame rear_face = place(origin: [0, 72 mm, 0], z: [0, 1, 0], x: [1, 0, 0])
+  rear_bolts = hole(rear_face, at: [[70 mm, -47 mm], [160 mm, -47 mm], [292 mm, -47 mm]], d: 5.4 mm, depth: 9 mm)
+  frame under = place(origin: [0, 0, 36 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [150 mm, 0, 36 mm], z: [0, 0, -1], x: [1, 0, 0])
+  foot_inserts = hole(under, at: [[297 mm, 186 mm], [23 mm, 199 mm]], d: 5.6 mm, depth: 9 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

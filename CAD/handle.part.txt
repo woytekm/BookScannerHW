@@ -1,0 +1,30 @@
+partdown 3
+part "Uchwyt szyby" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG-CF" (density: 1300 kg/m3)
+
+  // Front-centre clamp with the grip: third point that holds the glass.
+  sketch jaw_plan on xy(140.5 mm) { jaw = rect(130 mm, 33.5 mm, corner: 3 mm, center: [0, -222.75 mm]) }
+  jaw = extrude(jaw_plan, 6 mm)
+  sketch wall_plan on xy(146.5 mm) { wall = rect(130 mm, 15 mm, corner: 2 mm, center: [0, -232 mm]) }
+  wall = extrude(wall_plan, 11 mm)
+  // why: grip hangs under the front edge instead of sticking out, so the open lid clears the camera arm.
+  sketch grip_plan on xz { grip = rect(130 mm, 26 mm, corner: 6 mm, center: [0, 128 mm]) }
+  grip = extrude(grip_plan, 13.5 mm, from: 226 mm)
+  sketch pocket_plan on grip.start { pocket = rect(100 mm, 14 mm, corner: 4 mm, center: [0, 124 mm]) }
+  finger_pocket = cut(pocket_plan, depth: 7 mm)
+  // why: tongues for the front bars, so the handle pulls on the whole frame and not only on the glass.
+  sketch bar_tongue_plan on xy(140.5 mm) { bars = rect(200 mm, 7.4 mm, corner: 1 mm, center: [0, -228.2 mm]) }
+  bar_tongue = extrude(bar_tongue_plan, 17 mm)
+  sketch bar_insert_plan on xz(231.9 mm) { ways = repeat(circle(d: 5.6 mm), at: mirrored([[75 mm, 149 mm], [91 mm, 149 mm]], across: y)) }
+  bar_inserts = cut(bar_insert_plan, depth: 6.6 mm)
+  frame wall_top = place(origin: [0, 0, 157.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  sleeves = hole(wall_top, at: [[-45 mm, -232 mm], [45 mm, -232 mm]], d: 6.2 mm, depth: 11 mm)
+  frame jaw_top = place(origin: [0, 0, 146.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  inserts = hole(jaw_top, at: [[-45 mm, -232 mm], [45 mm, -232 mm]], d: 5.6 mm, depth: 6 mm)
+
+  frame print_bed = place(grip.end, at: [0, 128 mm])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

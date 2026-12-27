@@ -1,0 +1,17 @@
+partdown 3
+part "Stopka antypoślizgowa" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#2a2b2e"
+  made by print(walls: 3, infill: 40)
+  or made by mold, material "NBR rubber" (density: 1300 kg/m3)
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  param d = 26 mm in 22..32 mm "Średnica"
+  sketch plan on xy { disc = circle(d: d) }
+  pad = extrude(plan, 6 mm)
+  edge_soft = chamfer(edges(pad.start, pad.sides), 1.5 mm)
+  screw = hole(pad.start, at: [0, 0], d: 4.4 mm, counterbore_d: 8.6 mm, counterbore_depth: 3.5 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

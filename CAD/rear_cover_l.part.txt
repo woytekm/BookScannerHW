@@ -1,0 +1,27 @@
+partdown 3
+part "Osłona tylna" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 2, infill: 15)
+  or made by print(walls: 2, infill: 15), material "PETG"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // why: one smooth hump hides the beam, supply and mains wiring; it opens only with a tool. Prints standing on its end wall.
+  sketch shell_plan on yz(1 mm) { shell = polygon([[177 mm, 71.2 mm], [177 mm, 74 mm], [218 mm, 74 mm], [230 mm, 100 mm], [338 mm, 100 mm], [338 mm, 84.2 mm], [335.4 mm, 84.2 mm], [335.4 mm, 97.4 mm], [231.7 mm, 97.4 mm], [219.7 mm, 71.2 mm]], corner: [0, 2 mm, 10 mm, 14 mm, 14 mm, 0, 0, 11.4 mm, 11.4 mm, 12 mm]) }
+  shell = extrude(shell_plan, 319 mm)
+  sketch end_plan on yz(317.4 mm) { wall = polygon([[177 mm, 71.2 mm], [177 mm, 74 mm], [218 mm, 74 mm], [230 mm, 100 mm], [338 mm, 100 mm], [338 mm, 84.2 mm], [227 mm, 84.2 mm], [227 mm, 71.2 mm]], corner: [0, 2 mm, 10 mm, 14 mm, 14 mm, 0, 0, 0]) }
+  end_wall = extrude(end_plan, 2.6 mm)
+  // Rounded with the base's rear corner.
+  sketch corner_plan on xy { keep_in = polygon([[0, 100 mm], [320 mm, 100 mm], [320 mm, 338 mm], [0, 338 mm]], corner: [0, 0, 5 mm, 0]) }
+  rear_corner = cut(corner_plan, outside: true)
+  // Openings for the hinge standing on the beam and for the column root.
+  sketch hinge_plan on xy(110 mm) { hinge = rect(52 mm, 34 mm, corner: 3 mm, center: [200 mm, 197 mm]) + rect(54 mm, 62 mm, corner: 8 mm, center: [0, 300 mm]) }
+  openings = cut(hinge_plan, depth: 45 mm)
+  frame roof = place(origin: [0, 0, 100 mm], z: [0, 0, 1], x: [1, 0, 0])
+  screws = hole(roof, at: [[48 mm, 320 mm], [298 mm, 320 mm], [310.5 mm, 247 mm], [60 mm, 247 mm]], d: 3.4 mm, depth: 5 mm)
+
+  frame print_bed = place(end_wall.right, at: [250 mm, 90 mm])
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

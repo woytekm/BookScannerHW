@@ -1,0 +1,26 @@
+partdown 3
+part "Telefon" {
+  material "Phone" (density: 2300 kg/m3)
+  color "#3c3f44"
+  bought
+  designation "Xiaomi Redmi Note 10 Pro (używany) lub Google Pixel 7"
+  mass 193 g
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+  param model: count = 0 in 0..1 "Telefon: 0 = Redmi Note 10 Pro, 1 = Pixel 7"
+  // rough: phone sizes from data sheets by memory and lens places estimated; measure the real phone before printing.
+  let phone_l = [164 mm, 155.6 mm][model]
+  let phone_w = [76.5 mm, 73.2 mm][model]
+  let phone_t = [8.1 mm, 8.7 mm][model]
+  let lens_x = [20 mm, 25 mm][model]
+  let lens_y = [17.5 mm, 20 mm][model]
+
+  sketch body_plan on xy(604 mm) { body = rect(phone_l, phone_w, corner: 9 mm, center: [phone_l / 2 - lens_x, phone_w / 2 - lens_y]) }
+  body = extrude(body_plan, phone_t)
+  color body.end "#0d0f12"
+  // Camera bump on the back; main lens at x=0, y=0.
+  sketch bump_plan on xy(604 mm) { bump = rect(30 mm, 30 mm, corner: 6 mm, center: [2 mm, 4 mm]) }
+  bump = extrude(bump_plan, 2.4 mm, down: true)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

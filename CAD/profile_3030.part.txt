@@ -1,0 +1,23 @@
+partdown 3
+part "Profil aluminiowy 3030" {
+  material "6061-T6"
+  color "#c9cdd2"
+  bought
+  designation "Profil aluminiowy 3030 typ B, rowek 8, L={length:mm}"
+
+  param length = 500 mm in 100..1000 mm "Długość"
+
+  // Simplified 3030 slot-8 section: four T-slots and the core bore.
+  sketch section on xy {
+    body = rect(30 mm, 30 mm, corner: 1.5 mm)
+    slot_r = rect(9 mm, 8.2 mm, center: [11 mm, 0])
+    slot_l = rect(9 mm, 8.2 mm, center: [-11 mm, 0])
+    slot_t = rect(8.2 mm, 9 mm, center: [0, 11 mm])
+    slot_b = rect(8.2 mm, 9 mm, center: [0, -11 mm])
+    bore = circle(d: 6.8 mm)
+    outline = body - slot_r - slot_l - slot_t - slot_b - bore
+  }
+  bar = extrude(section, length)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

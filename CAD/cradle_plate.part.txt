@@ -1,0 +1,45 @@
+partdown 3
+part "Kołyska (płyta pod stronę)" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print
+  or made by print, material "PETG"
+
+  param width = 220 mm in 160..260 mm "Szerokość (X)"
+  param depth = 310 mm in 260..318 mm "Głębokość (Y)"
+  param thick = 12 mm in 8..16 mm "Grubość"
+  param skin = 3 mm in 2..5 mm "Grubość blatu"
+  param rib = 2.4 mm in 1.6..4 mm "Grubość żeber"
+  param px = 80 mm in 50..100 mm "Rozstaw tłoczków X (od środka)"
+  param py = 130 mm in 100..150 mm "Rozstaw tłoczków Y (od środka)"
+  param piston_len = 52 mm in 40..70 mm "Długość tłoczka"
+
+  // why: top face at z=0 is the page's support plane, pushed up to the glass by springs.
+  sketch top_plan on xy(-skin) { slab = rect(width, depth, corner: 6 mm) }
+  top = extrude(top_plan, skin)
+
+  // Ribbed underside: stiff but light, prints without supports upside down.
+  sketch rib_plan on xy(-thick) {
+    rim = rect(width, depth, corner: 6 mm) - rect(width - 2 * rib, depth - 2 * rib, corner: 4 mm)
+    ribs_x = repeat(rect(width, rib), at: [[0, -2 * depth / 6], [0, -depth / 6], [0, 0], [0, depth / 6], [0, 2 * depth / 6]])
+    ribs_y = repeat(rect(rib, depth), at: [[-width / 4, 0], [0, 0], [width / 4, 0]])
+    bosses = repeat(circle(d: 30 mm), at: mirrored([[px, py]], across: both))
+    stops = repeat(circle(d: 13 mm), at: [[0, 96 mm], [0, -96 mm]])
+    outline = rim + ribs_x + ribs_y + bosses + stops
+  }
+  ribs = extrude(rib_plan, thick - skin)
+
+  // Hollow pistons ride in the spring towers; the Ø20 spring sits inside them, on the base's pillar.
+  sketch piston_plan on xy(-thick) { pistons = repeat(circle(d: 25.4 mm), at: mirrored([[px, py]], across: both)) }
+  pistons = extrude(piston_plan, piston_len, down: true)
+  sketch bore_plan on xy(-skin) { bores = repeat(circle(d: 21.4 mm), at: mirrored([[px, py]], across: both)) }
+  spring_bores = cut(bore_plan, depth: piston_len + thick - skin)
+  // why: M4 x 60 screws hang from these inserts through the base's stop towers, so the springs should not push the pistons out of their sleeves.
+  frame below = place(origin: [0, 0, -thick], z: [0, 0, -1], x: [1, 0, 0])
+  stop_inserts = hole(below, at: [[0, 96 mm], [0, -96 mm]], d: 5.6 mm, depth: 6.5 mm)
+  top_edge = fillet(edges(top.end, top.sides), 1.5 mm)
+
+  frame stop_rear = place(origin: [0, 96 mm, -5.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame stop_front = place(origin: [0, -96 mm, -5.5 mm], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

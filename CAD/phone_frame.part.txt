@@ -1,0 +1,28 @@
+partdown 3
+part "Rama uchwytu telefonu" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 4, infill: 30)
+  or made by print(walls: 4, infill: 30), material "PETG"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // Open ring over the phone: the screen stays visible and usable. Stays on the arm; only the insert below it changes with the phone.
+  sketch ring_plan on xy(616 mm) {
+    ring = rect(180 mm, 118 mm, corner: 16 mm, center: [66 mm, 21 mm]) - rect(154 mm, 88 mm, corner: 8 mm, center: [66 mm, 21 mm])
+    root = rect(44 mm, 82 mm, corner: 6 mm, center: [0, 77 mm])
+    outline = ring + root
+  }
+  ring = extrude(ring_plan, 6 mm)
+  sketch root_plan on ring.end { root = rect(44 mm, 78 mm, corner: 6 mm, center: [0, 79 mm]) }
+  root = extrude(root_plan, 10 mm)
+  arm_screws = hole(root.end, at: [[-13 mm, 52 mm], [13 mm, 52 mm], [-13 mm, 109 mm], [13 mm, 109 mm]], d: 4.5 mm)
+  frame under = place(origin: [0, 0, 616 mm], z: [0, 0, -1], x: [1, 0, 0])
+  arm_heads = hole(under, at: [[-13 mm, -52 mm], [13 mm, -52 mm], [-13 mm, -109 mm], [13 mm, -109 mm]], d: 8.5 mm, depth: 6 mm)
+  frame print_bed = place(origin: [60 mm, 20 mm, 616 mm], z: [0, 0, -1], x: [1, 0, 0])
+  // why: slots let the insert move 6 mm each way, to bring the real lens over the book's centre.
+  sketch slot_plan on xy(622 mm) { slots = repeat(slot(from: [-5 mm, 0], to: [5 mm, 0], width: 3.4 mm), at: [[44 mm, -30.5 mm], [122 mm, -30.5 mm], [44 mm, 72.5 mm], [122 mm, 72.5 mm]]) }
+  slots = cut(slot_plan)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

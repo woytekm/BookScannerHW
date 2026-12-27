@@ -1,0 +1,19 @@
+partdown 3
+part "Tłoczysko sprężyny gazowej" {
+  material "1018 steel"
+  color "#c9ccd1"
+  bought
+  designation ""
+  mass 50 g
+
+  sketch eye_plan on yz { eye = circle(d: 16 mm) - circle(d: 6.2 mm) }
+  eye = extrude(eye_plan, 6 mm, both: true)
+  sketch neck_plan on xy(-5 mm) { neck = circle(d: 6 mm) }
+  neck = extrude(neck_plan, 7 mm, down: true)
+  // Rod Ø6 reaching back into the cylinder.
+  sketch rod_half on xz { half = polygon([[0, -11 mm], [3 mm, -11 mm], [3 mm, -96 mm], [0, -96 mm]]) }
+  rod = revolve(rod_half, axis: y)
+
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

@@ -1,0 +1,923 @@
+{
+ "title": "Nierówna książka",
+ "show": "world",
+ "format": "4.160",
+ "physics": 8,
+ "result": "simulated",
+ "place": "desk",
+ "design": {
+  "fixed": true,
+  "flexible": [
+   "spring_1",
+   "spring_2",
+   "spring_3",
+   "spring_4",
+   "spring_5",
+   "spring_6",
+   "spring_7",
+   "spring_8"
+  ],
+  "standIns": {
+   "spring_1": [],
+   "spring_2": [],
+   "spring_3": [],
+   "spring_4": [],
+   "spring_5": [],
+   "spring_6": [],
+   "spring_7": [],
+   "spring_8": [],
+   "base_front_r": [],
+   "base_front_l": [],
+   "lid": [],
+   "lid_l": [],
+   "cap_rear_r": [],
+   "cap_rear_l": [],
+   "corner_r": [],
+   "corner_l": [],
+   "cap_corner_r": [],
+   "cap_corner_l": [],
+   "handle": [],
+   "handle_cap": [],
+   "seal_rear_r_lo": [],
+   "seal_rear_r_hi": [],
+   "seal_rear_l_lo": [],
+   "seal_rear_l_hi": [],
+   "seal_corner_r_lo": [],
+   "seal_corner_r_hi": [],
+   "seal_corner_l_lo": [],
+   "seal_corner_l_hi": [],
+   "seal_handle_lo": [],
+   "seal_handle_hi": []
+  }
+ },
+ "joints": {
+  "lift_plate_left": {
+   "spring": "4 * k",
+   "rest": "12.1 mm",
+   "damping": "0.1 N·s/mm"
+  },
+  "lift_plate_right": {
+   "spring": "4 * k",
+   "rest": "12.1 mm",
+   "damping": "0.1 N·s/mm"
+  }
+ },
+ "props": {
+  "book_l": {
+   "mass": "210 mm * 297 mm * thin * 800 kg/m3",
+   "material": "paper",
+   "at": [
+    "-120 mm",
+    "-500 mm",
+    "thin/2 + 1 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "204 mm",
+      "291 mm",
+      "thin - 3 mm"
+     ],
+     "at": [
+      "2 mm",
+      0,
+      "1.5 mm"
+     ],
+     "color": "#efe6d0",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "203 mm",
+      "290 mm",
+      "max(0.5 mm, thin - 6 mm)"
+     ],
+     "at": [
+      "2 mm",
+      0,
+      "thin/2 - 3 mm - max(0.5 mm, thin - 6 mm)/2"
+     ],
+     "color": "#efe6d0",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "203 mm",
+      "30 mm",
+      "3 mm"
+     ],
+     "at": [
+      "2 mm",
+      0,
+      "thin/2 - 1.5 mm"
+     ],
+     "color": "#efe6d0",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "210 mm",
+      "297 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "1.5 mm - thin/2"
+     ],
+     "color": "#24506b",
+     "finish": "fabric"
+    },
+    {
+     "box": [
+      "150 mm",
+      "0.4 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      "90 mm",
+      "thin/2"
+     ],
+     "color": "#444444",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "70 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "56 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "42 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "28 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "14 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "0 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "-14 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "-28 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "-42 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "-56 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "-70 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "-84 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "2 mm",
+      "-98 mm",
+      "thin/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    }
+   ]
+  },
+  "book_r": {
+   "mass": "210 mm * 297 mm * thick * 800 kg/m3",
+   "material": "paper",
+   "at": [
+    "120 mm",
+    "-500 mm",
+    "thick/2 + 1 mm"
+   ],
+   "shapes": [
+    {
+     "box": [
+      "204 mm",
+      "291 mm",
+      "thick - 3 mm"
+     ],
+     "at": [
+      "-2 mm",
+      0,
+      "1.5 mm"
+     ],
+     "color": "#efe6d0",
+     "finish": "matte",
+     "ghost": true
+    },
+    {
+     "box": [
+      "203 mm",
+      "290 mm",
+      "max(0.5 mm, thick - 6 mm)"
+     ],
+     "at": [
+      "-2 mm",
+      0,
+      "thick/2 - 3 mm - max(0.5 mm, thick - 6 mm)/2"
+     ],
+     "color": "#efe6d0",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "203 mm",
+      "30 mm",
+      "3 mm"
+     ],
+     "at": [
+      "-2 mm",
+      0,
+      "thick/2 - 1.5 mm"
+     ],
+     "color": "#efe6d0",
+     "finish": "matte"
+    },
+    {
+     "box": [
+      "210 mm",
+      "297 mm",
+      "3 mm"
+     ],
+     "at": [
+      0,
+      0,
+      "1.5 mm - thick/2"
+     ],
+     "color": "#24506b",
+     "finish": "fabric"
+    },
+    {
+     "box": [
+      "150 mm",
+      "0.4 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      0,
+      "90 mm",
+      "thick/2"
+     ],
+     "color": "#444444",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "70 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "56 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "42 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "28 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "14 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "0 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "-14 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "-28 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "-42 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "-56 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "-70 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "-84 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    },
+    {
+     "box": [
+      "160 mm",
+      "2 mm",
+      "0.4 mm"
+     ],
+     "at": [
+      "-2 mm",
+      "-98 mm",
+      "thick/2"
+     ],
+     "color": "#5a5a5a",
+     "ghost": true
+    }
+   ]
+  }
+ },
+ "grips": {
+  "handle": {
+   "kind": "edge",
+   "at": [
+    0,
+    "-233 mm",
+    "128 mm"
+   ],
+   "from": [
+    0,
+    -1,
+    -0.2
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "book_l": {
+   "kind": "edge",
+   "at": [
+    0,
+    "-145 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0.3
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  },
+  "book_r": {
+   "kind": "edge",
+   "at": [
+    0,
+    "-145 mm",
+    0
+   ],
+   "from": [
+    0,
+    -1,
+    0.3
+   ],
+   "thumb": [
+    0,
+    0,
+    1
+   ]
+  }
+ },
+ "camera": {
+  "from": [
+   "25 deg",
+   "12 deg"
+  ],
+  "at": [
+   0,
+   0,
+   "290 mm"
+  ],
+  "span": "1350 mm"
+ },
+ "scenes": [
+  {
+   "title": "Obecne sprężyny",
+   "duration": "13 s",
+   "expect": [
+    "book_l on plate_left",
+    "book_r on plate_right",
+    "joint of lid_hinge over 5 deg"
+   ],
+   "inputs": [
+    "plate_left.xsize >= 210 mm",
+    "lid.zmin >= 105 mm",
+    "117 mm <= plate_left.zmax <= 119 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Cienka strona",
+     "id": "thin",
+     "range": [
+      "4 mm",
+      "36 mm"
+     ],
+     "value": "6 mm",
+     "step": "1 mm",
+     "shownAs": "length (mm)"
+    },
+    {
+     "name": "Gruba strona",
+     "id": "thick",
+     "range": [
+      "4 mm",
+      "40 mm"
+     ],
+     "value": "32 mm",
+     "step": "1 mm",
+     "shownAs": "length (mm)"
+    },
+    {
+     "name": "Sztywność sprężyny",
+     "id": "k",
+     "range": [
+      "0.05 N/mm",
+      "0.8 N/mm"
+     ],
+     "value": "0.68 N/mm",
+     "step": "0.01 N/mm",
+     "shownAs": "stiffness (N/mm)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Ugięcie pod cienką stroną",
+     "joint": "lift_plate_left"
+    },
+    {
+     "name": "Ugięcie pod grubą stroną",
+     "joint": "lift_plate_right"
+    },
+    {
+     "name": "Uchylenie szyby",
+     "joint": "lid_hinge"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "1.4 s",
+     "drive": "lid_hinge",
+     "to": "92 deg",
+     "grip": "handle",
+     "most": "150 N",
+     "hold": "0.6 s"
+    },
+    {
+     "t": "2.4 s",
+     "for": "1.8 s",
+     "carry": "book_r",
+     "lift": "70 mm",
+     "to": [
+      "107 mm",
+      0,
+      "122 mm + thick/2 + 1 mm"
+     ],
+     "button": "Połóż otwartą książkę"
+    },
+    {
+     "t": "2.4 s",
+     "for": "1.8 s",
+     "carry": "book_l",
+     "lift": "70 mm",
+     "to": [
+      "-107 mm",
+      0,
+      "122 mm + thin/2 + 1 mm"
+     ],
+     "hand": false
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.2 s",
+     "drive": "lid_hinge",
+     "to": 0,
+     "grip": "handle",
+     "most": "150 N",
+     "hold": "1.6 s",
+     "button": "Dociśnij i puść"
+    },
+    {
+     "t": "7.6 s",
+     "for": "1.4 s",
+     "camera": {
+      "from": [
+       "0 deg",
+       "6 deg"
+      ],
+      "at": [
+       0,
+       0,
+       "150 mm"
+      ],
+      "span": "820 mm"
+     }
+    }
+   ]
+  },
+  {
+   "title": "Miększe sprężyny",
+   "duration": "13 s",
+   "expect": [
+    "book_l on plate_left",
+    "book_r on plate_right",
+    "joint of lid_hinge under 0.5 deg",
+    "joint of lift_plate_right under -35 mm"
+   ],
+   "inputs": [
+    "plate_left.xsize >= 210 mm",
+    "lid.zmin >= 105 mm",
+    "117 mm <= plate_left.zmax <= 119 mm"
+   ],
+   "sliders": [
+    {
+     "name": "Cienka strona",
+     "id": "thin",
+     "range": [
+      "4 mm",
+      "36 mm"
+     ],
+     "value": "6 mm",
+     "step": "1 mm",
+     "shownAs": "length (mm)"
+    },
+    {
+     "name": "Gruba strona",
+     "id": "thick",
+     "range": [
+      "4 mm",
+      "40 mm"
+     ],
+     "value": "32 mm",
+     "step": "1 mm",
+     "shownAs": "length (mm)"
+    },
+    {
+     "name": "Sztywność sprężyny",
+     "id": "k",
+     "range": [
+      "0.05 N/mm",
+      "0.8 N/mm"
+     ],
+     "value": "0.15 N/mm",
+     "step": "0.01 N/mm",
+     "shownAs": "stiffness (N/mm)"
+    }
+   ],
+   "readouts": [
+    {
+     "name": "Ugięcie pod cienką stroną",
+     "joint": "lift_plate_left"
+    },
+    {
+     "name": "Ugięcie pod grubą stroną",
+     "joint": "lift_plate_right"
+    },
+    {
+     "name": "Uchylenie szyby",
+     "joint": "lid_hinge"
+    }
+   ],
+   "steps": [
+    {
+     "t": "0.2 s",
+     "for": "1.4 s",
+     "drive": "lid_hinge",
+     "to": "92 deg",
+     "grip": "handle",
+     "most": "150 N",
+     "hold": "0.6 s"
+    },
+    {
+     "t": "2.4 s",
+     "for": "1.8 s",
+     "carry": "book_r",
+     "lift": "70 mm",
+     "to": [
+      "107 mm",
+      0,
+      "122 mm + thick/2 + 1 mm"
+     ],
+     "button": "Połóż otwartą książkę"
+    },
+    {
+     "t": "2.4 s",
+     "for": "1.8 s",
+     "carry": "book_l",
+     "lift": "70 mm",
+     "to": [
+      "-107 mm",
+      0,
+      "122 mm + thin/2 + 1 mm"
+     ],
+     "hand": false
+    },
+    {
+     "t": "5.4 s",
+     "for": "2.2 s",
+     "drive": "lid_hinge",
+     "to": 0,
+     "grip": "handle",
+     "most": "150 N",
+     "hold": "1.6 s",
+     "button": "Dociśnij i puść"
+    },
+    {
+     "t": "7.6 s",
+     "for": "1.4 s",
+     "camera": {
+      "from": [
+       "0 deg",
+       "6 deg"
+      ],
+      "at": [
+       0,
+       0,
+       "150 mm"
+      ],
+      "span": "820 mm"
+     }
+    }
+   ]
+  }
+ ],
+ "magnets": {
+  "magnet_r": {
+   "grade": "N38"
+  },
+  "magnet_l": {
+   "grade": "N38"
+  }
+ },
+ "about": "Książka A4 otwarta blisko początku"
+}

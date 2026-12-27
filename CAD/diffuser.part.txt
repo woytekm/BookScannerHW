@@ -1,0 +1,13 @@
+partdown 3
+part "Dyfuzor lampy" {
+  material "PETG"
+  color "#eef3f6"
+  made by print
+  or made by laser, material "Opal acrylic" (density: 1190 kg/m3)
+
+  // Thin natural PETG (2 mm) softens the LED hot spots; clips over the housing pocket.
+  sketch plan on xz { plate = rect(56 mm, 2 mm, center: [338.64 mm, 324.34 mm], turn: -65.4 deg) }
+  plate = extrude(plan, 196 mm, both: true)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

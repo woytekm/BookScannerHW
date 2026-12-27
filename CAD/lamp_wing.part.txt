@@ -1,0 +1,51 @@
+partdown 3
+part "Skrzydło boczne z lampą" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 5, infill: 40)
+  or made by print(walls: 5, infill: 40), material "PETG"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // why: one flat arc carries the gas strut's lower pivot and the lamp, printed lying on its outer face so the layers run along the arc.
+  sketch side on yz(348 mm) {
+    arc_body = path([160 mm, 36 mm], line([160 mm, 118 mm]), arc([10 mm, 268 mm], radius: 150 mm, way: ccw), line([-44 mm, 268 mm]), line([-44 mm, 306 mm]), line([50 mm, 306 mm]), arc([246 mm, 110 mm], radius: 196 mm, way: cw), line([246 mm, 36 mm]))
+    window_a = stroke([183 mm, 195 mm], arc([152 mm, 236 mm], radius: 160 mm, way: ccw), width: 24 mm)
+    window_b = stroke([131 mm, 252 mm], arc([88 mm, 269 mm], radius: 160 mm, way: ccw), width: 14 mm)
+    outline = round(arc_body, 6 mm) - window_a - window_b
+  }
+  arc = extrude(side, 22 mm)
+  soft_edge = chamfer(edges(arc.end, arc.sides), 1.6 mm)
+  // Root block reaches in to the base's end wall; the beam's end sits 12 mm deep in it.
+  sketch root_plan on yz(320.2 mm) { root = rect(82 mm, 48 mm, corner: 6 mm, center: [203 mm, 60 mm]) }
+  root = extrude(root_plan, 40 mm)
+  // why: the root spreads into the arc; a square step here was the weakest place in the stress test.
+  sketch spread_low on yz(328 mm) { low = rect(81.6 mm, 47.6 mm, corner: 6 mm, center: [203 mm, 60 mm]) }
+  sketch spread_high on yz(352 mm) { high = rect(85.6 mm, 97 mm, corner: 6 mm, center: [203 mm, 85 mm]) }
+  spread = loft([spread_low, spread_high])
+  sketch beam_plan on yz(332.7 mm) { beam = rect(30.4 mm, 30.4 mm, corner: 0.5 mm, center: [197 mm, 55 mm]) }
+  beam_socket = cut(beam_plan, depth: 14 mm)
+  frame outer = place(origin: [370 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  beam_screw = hole(outer, at: [197 mm, 55 mm], d: 8.4 mm, counterbore_d: 14 mm, counterbore_depth: 21 mm)
+// why: M5 bolts go right through to the base, so steel squeezes the printed layers together where they carry the strut.
+  base_bolts = hole(outer, at: [[169 mm, 50 mm], [234 mm, 72 mm]], d: 5.4 mm, counterbore_d: 10.5 mm, counterbore_depth: 6 mm)
+  // why: the strut pushes about 130 N all the time. A slim printed boss cracked between layers in the stress test, so the pivot is an M6 x 60 bolt right through this wide pad, with a steel spacer between pad and strut.
+  sketch pad_low on yz(333.8 mm) { ring = slot(from: [203 mm, 78 mm], to: [192 mm, 132 mm], width: 44 mm, end_width: 40 mm) }
+  sketch pad_high on yz(350 mm) { ring = slot(from: [203 mm, 78 mm], to: [192 mm, 132 mm], width: 72 mm, end_width: 66 mm) }
+  strut_pad = loft([pad_low, pad_high])
+  strut_bolt = hole(outer, at: [192 mm, 132 mm], d: 6.4 mm, counterbore_d: 13 mm, counterbore_depth: 6.5 mm)
+  // Sloped seat for the lamp, two M4 screws from below.
+  sketch seat_plan on xz(50 mm) { above = polygon([[340 mm, 285.370 mm], [380 mm, 303.684 mm], [380 mm, 330 mm], [340 mm, 330 mm]]) }
+  seat = cut(seat_plan, depth: 165 mm)
+  frame below = place(origin: [375.144 mm, 0 mm, 277.264 mm], z: [0.41628, 0, -0.90924], x: [0, 1, 0])
+  lamp_screws = hole(below, at: [[-32 mm, -5 mm], [32 mm, -5 mm]], d: 4.5 mm)
+  lamp_heads = hole(below, at: [[-32 mm, -5 mm], [32 mm, -5 mm]], d: 8.5 mm, depth: 10 mm)
+  // why: the lamp cable runs inside the arc, from the base's bay to the lamp.
+  sketch cable_plan on yz(361 mm) { way = circle(d: 8 mm, center: [228 mm, 52 mm]) }
+  cable_in = cut(cable_plan, depth: 42 mm)
+  // why: it passes in front of the upper M5 bolt with a wall between, so tightening the bolt can't cut the cable.
+  cable_tunnel = cut(along: spline([[358 mm, 228 mm, 52 mm], [358 mm, 223 mm, 72 mm], [358 mm, 225 mm, 95 mm], [358 mm, 230 mm, 125 mm], [358 mm, 217 mm, 190 mm], [358 mm, 177 mm, 244 mm], [358 mm, 118 mm, 283.5 mm], [359 mm, 60 mm, 286 mm], [361 mm, 14 mm, 284 mm], [361.100 mm, 0 mm, 298.330 mm]]), d: 7 mm)
+  frame print_bed = place(arc.end, at: [200 mm, 150 mm])
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,14 @@
+partdown 3
+part "Nakładka zacisku narożnego" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  sketch cap_plan on xy(157.5 mm) { cap = polygon([[262 mm, -239.5 mm], [316 mm, -239.5 mm], [316 mm, -190 mm], [282 mm, -190 mm], [282 mm, -206 mm], [262 mm, -206 mm]], corner: 3 mm) }
+  cap = extrude(cap_plan, 6 mm)
+  top_round = fillet(edges(cap.end, cap.sides, convex), 2 mm)
+  screws = hole(cap.end, at: [[275 mm, -232 mm], [308.25 mm, -205 mm]], d: 4.5 mm, counterbore_d: 8 mm, counterbore_depth: 3 mm)
+
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

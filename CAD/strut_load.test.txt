@@ -1,0 +1,50 @@
+{
+ "title": "Nacisk sprężyny",
+ "format": "5.160",
+ "target": 2,
+ "body": "wing_r",
+ "inputs": ["123.3 N"],
+ "partMaterial": "PETG-CF",
+ "madeFor": {
+  "loads": "source=d157v94c2166136261;axis=z;parts=0uh6k,2,0 1qob4,2,1 3bmvu,2,0 3eoww,2,1 49k5b,8,0 4t7dk,1,0 6zflx,2,0 8h32a,2,0 8mhep,2,0 a3603,2,1 cchje,1,0 cie9w,12,0 cwd31,2,0 d2ig2,2,0 ebdw2,1,0 fcz69,1,1 fjwku,1,0 fnzsq,1,0 gcchp,4,0 j56ng,1,0 jgpy2,1,0 js3zc,2,1 la0ol,2,1 lbds1,2,1 lrhf7,1,0 lslme,3,0 mainy,2,1 o8hhn,2,0 pp9cu,1,0 qhine,1,0 qred0,2,0 rbg9u,2,1 rvz3o,1,0 tx5f3,4,0 uzcx9,1,0 v46oo,1,0 vj7lp,1,1 wa242,1,0 x04pj,1,0 yehtc,2,0 yh1vk,1,0 yypyf,1,0 z6ejs,4,0;1qob4:contact=320.2,370,322,328 -44,246,36,141.2 36,299.1,131.1,161;3eoww:contact=320.2,370,326.1,351.2 -44,246,-44,98 36,299.1,298.5,299.1;a3603:contact=320.2,370,320.2,320.2 -44,246,-44,72 36,299.1,36,148;fcz69:contact=320.2,370,320.2,320.2 -44,246,72,246 36,299.1,36,150;js3zc:contact=320.2,370,320.2,321 -44,246,-12,207 36,299.1,140.5,177;la0ol:contact=320.2,370,328.8,370 -44,246,-44,100 36,299.1,292.7,299.1;lbds1:contact=320.2,370,329,333.8 -44,246,185,199 36,299.1,125,139;mainy:contact=320.2,370,320.2,332.5 -44,246,70,201 36,299.1,123,156.4;rbg9u:contact=320.2,370,320.2,332 -44,246,182,212 36,299.1,40,70;vj7lp:contact=320.2,370,320.2,320.2 -44,246,177,246 36,299.1,71.2,100;fcz69:material=PETG V0;vj7lp:material=PETG V0;rbg9u:material=6061-T6;123.3 N @  @ 123.3=123.3;mainy:layout=4160,325,0,135.5,139.7,49.8,290,263.1;#=l37lmd",
+  "touches": "0=1;0:fcz69=1;0:vj7lp=0.33;1=1;1:rbg9u=1;2=0.26;2:mainy=0.26",
+  "strength": "formed=",
+  "answer": "source=d157v94c2166136261;axis=z;solid=148390646;strength=4096798337;up=[0,0,1];asked=849601982;seconds=35",
+  "edges": "tmwtve=x 325~325 333.8~333.8 near min:333.8 min:333.8,y 192~192 172.01~221.33 middle min0:188.8 max0:195.2,z 132~132 95.81~152 middle min0:128.8 max0:135.2|strut_bolt hole [1,0,0] from [333.8,188.8,128.8] to [363.5,195.2,135.2] 0t7z-m3x4-314-owsa-@rytp"
+ },
+ "partBox": [
+  [320.2,-44,36],
+  [370,246,299.11]
+ ],
+ "partUp": [0,0,1],
+ "down": [0,0,-1],
+ "loadDuration": "315576000 s",
+ "clamps": [
+  {
+   "name": "Baza",
+   "faces": [
+    "root flat [-1,0,0] from [320.2,162,36] to [320.2,244,84] 0t7z-lpm3-73-@mfgj"
+   ]
+  },
+  {
+   "name": "Belka",
+   "faces": [
+    "beam_socket flat [0,0,-1] from [320.2,182.3,70.2] to [332.7,211.7,70.2] 0t7z-lpm3-100-@80wl",
+    "beam_socket flat [0,0,1] from [320.2,182.3,39.8] to [332.7,211.7,39.8] 0t7z-lpm3-100-@lky3",
+    "beam_socket flat [0,1,0] from [320.2,181.8,40.3] to [332.7,181.8,69.7] 0t7z-lpm3-100-@a0dp",
+    "beam_socket flat [0,-1,0] from [320.2,212.2,40.3] to [332.7,212.2,69.7] 0t7z-lpm3-100-@13ba"
+   ]
+  }
+ ],
+ "forces": [
+  {
+   "name": "Sprężyna",
+   "faces": [
+    "strut_pad flat [-1,0,0] from [333.8,172.01,95.81] to [333.8,221.33,152] 0t7z-bt4j-77-olnm-@apdx"
+   ],
+   "through": ["325 mm","192 mm","132 mm"],
+   "force": [0,"122.2 N","-16.6 N"],
+   "supports": false
+  }
+ ]
+}

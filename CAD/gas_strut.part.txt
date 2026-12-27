@@ -1,0 +1,22 @@
+partdown 3
+part "Sprężyna gazowa 100 N" {
+  material "1018 steel"
+  color "#2b2d31"
+  bought
+  // why: a stock strut (UNIS003 on Allegro). Fully extended just past 92 deg, so it goes on without squeezing. Its ball ends are too wide for the 12.8 mm gap beside the wing, so flat M6 eyes replace them.
+  // rough: eye to eye 195 mm is the maker's length with ball ends; with other eyes, measure it and set strut_y in the rear clamp.
+  designation "Sprężyna gazowa UNIS003: 100 N, 195 mm, skok 60 mm, cylinder Ø15, tłoczysko Ø6, gwinty M6 + 2 płaskie oczka M6 z otworem Ø6"
+  mass 160 g
+
+  // Eye end, axis along x, for an M6 shoulder bolt.
+  sketch eye_plan on yz { eye = circle(d: 16 mm) - circle(d: 6.2 mm) }
+  eye = extrude(eye_plan, 6 mm, both: true)
+  sketch neck_plan on xy(5 mm) { neck = circle(d: 6 mm) }
+  neck = extrude(neck_plan, 7 mm)
+  // Cylinder Ø15 with an open bore for the rod.
+  sketch body_half on xz { half = polygon([[0, 11 mm], [7.5 mm, 11 mm], [7.5 mm, 122 mm], [3.2 mm, 122 mm], [3.2 mm, 30 mm], [0, 30 mm]]) }
+  body = revolve(body_half, axis: y)
+
+  frame pivot = place(origin: [0, 0, 0], z: [1, 0, 0], x: [0, 0, 1])
+  frame slide = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

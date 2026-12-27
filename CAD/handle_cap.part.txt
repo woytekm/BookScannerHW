@@ -1,0 +1,18 @@
+partdown 3
+part "Nakładka uchwytu" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG-CF" (density: 1300 kg/m3)
+
+  sketch cap_plan on xy(157.5 mm) { cap = rect(130 mm, 33.5 mm, corner: 3 mm, center: [0, -222.75 mm]) }
+  cap = extrude(cap_plan, 6 mm)
+  top_round = fillet(edges(cap.end, cap.sides, convex), 2 mm)
+  screws = hole(cap.end, at: [[-45 mm, -232 mm], [45 mm, -232 mm]], d: 4.5 mm, counterbore_d: 8 mm, counterbore_depth: 3 mm)
+
+  // why: the hold-open latch on the arm drops behind this loop when the lid stands open; it is a closed loop so it prints as a short bridge.
+  sketch loop_plan on xz(214 mm) { loop = rect(21 mm, 19.5 mm, corner: 1.5 mm, center: [26.8 mm, 171.25 mm]) - rect(13 mm, 13.5 mm, center: [26.8 mm, 170.25 mm]) }
+  loop = extrude(loop_plan, 8 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

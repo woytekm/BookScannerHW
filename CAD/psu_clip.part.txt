@@ -1,0 +1,14 @@
+partdown 3
+part "Zaczep zasilacza" {
+  material "PETG V0" (density: 1290 kg/m3)
+  color "#e07b39"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PETG"
+
+  // Origin: screw axis, on top of the post. +y reaches over the supply's case by 5 mm.
+  param reach = 10 mm in 6..16 mm "Od śruby do końca"
+  sketch plan on xy { plate = rect(14 mm, reach + 4 mm, corner: 1.5 mm, center: [0, (reach - 4 mm) / 2]) }
+  plate = extrude(plan, 4 mm)
+  screw = hole(plate.top, at: [0, 0], d: 3.4 mm)
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

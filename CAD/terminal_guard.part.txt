@@ -1,0 +1,21 @@
+partdown 3
+part "Osłona zacisków 230 V" {
+  material "PETG V0" (density: 1290 kg/m3)
+  color "#e07b39"
+  made by print(walls: 4, infill: 60)
+  or made by print(walls: 4, infill: 60), material "PETG", warning "Zwykły PETG nie jest samogasnący, a pod osłoną jest 230 V"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // why: the supply's terminal screws are open from above, so this plate covers L, N and PE; it also holds the supply's rear edge down.
+  sketch plan on xy(71 mm) { plate = polygon([[194 mm, 276.5 mm], [230 mm, 276.5 mm], [230 mm, 326 mm], [194 mm, 326 mm]], corner: 2 mm) }
+  plate = extrude(plan, 3 mm)
+  // Lip in front of the terminals; the wires pass under it.
+  sketch lip_plan on xy(64 mm) { lip = rect(2.4 mm, 36 mm, center: [195.2 mm, 295.5 mm]) }
+  lip = extrude(lip_plan, 8 mm)
+  screws = hole(plate.top, at: [[200 mm, 321 mm], [220 mm, 320.4 mm]], d: 3.4 mm)
+  sketch label_plan on plate.top { words = text("230 V", height: 7 mm, font: bold, at: [212 mm, 293 mm], align: center) }
+  label = cut(label_plan, depth: 0.6 mm)
+  frame print_bed = place(plate.top, at: [212 mm, 300 mm])
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

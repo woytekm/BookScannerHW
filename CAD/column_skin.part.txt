@@ -1,0 +1,20 @@
+partdown 3
+part "Osłona kolumny" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 2, infill: 10)
+  or made by print(walls: 2, infill: 10), material "PETG"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // Tapered sleeve over the hidden profile, from the root up to the arm; slides on from above. Cables run in the profile's rear slot behind it.
+  sketch low on xy(150.2 mm) { outline = rect(52 mm, 60 mm, corner: 8 mm, center: [0, 300 mm]) }
+  sketch high on xy(359.8 mm) { outline = rect(44 mm, 44 mm, corner: 6 mm, center: [0, 300 mm]) }
+  skin = loft([low, high])
+  sketch bore_plan on xy(150.2 mm) { bore = rect(31 mm, 31 mm, corner: 0.5 mm, center: [0, 300 mm]) }
+  sketch bore_all on xy(360 mm) { bore = rect(31 mm, 31 mm, corner: 0.5 mm, center: [0, 300 mm]) }
+  bore = cut(bore_all)
+  frame print_bed = place(origin: [0, 300 mm, 150.2 mm], z: [0, 0, -1], x: [1, 0, 0])
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

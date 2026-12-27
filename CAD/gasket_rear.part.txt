@@ -1,0 +1,14 @@
+partdown 3
+part "Uszczelka zacisku tylnego" {
+  material "EPDM foam" (density: 250 kg/m3)
+  color "#2a2b2e"
+  bought
+  // why: closed-cell foam, 3 mm squeezed to 1.5 mm. Solid rubber or printed TPU this wide would need tonnes to squeeze, so it would not seat, and thinner glass would rattle.
+  designation "Taśma z gumy porowatej EPDM 3 mm, samoprzylepna, docięta do kształtu"
+
+  param upper: count = 0 in 0..1 "0 pod szybą, 1 nad szybą"
+  sketch strip_plan on xy([146.5 mm, 156 mm][upper]) { strip = polygon([[150 mm, 164 mm], [282 mm, 164 mm], [282 mm, 30 mm], [300 mm, 30 mm], [300 mm, 176 mm], [150 mm, 176 mm]], corner: 2 mm) }
+  strip = extrude(strip_plan, 1.5 mm)
+
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

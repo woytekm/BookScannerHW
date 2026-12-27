@@ -1,0 +1,16 @@
+partdown 3
+part "Pokrywka gniazda USB" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 3, infill: 40)
+  or made by print(walls: 3, infill: 40), material "PETG"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  sketch plan on yz(-22 mm) { plate = rect(61.4 mm, 24.4 mm, corner: 3.7 mm, center: [92 mm, 650.5 mm]) }
+  plate = extrude(plan, 2.3 mm)
+  frame outer = place(origin: [-22 mm, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  screws = hole(outer, at: [[66 mm, -650.5 mm], [118 mm, -650.5 mm]], d: 3.4 mm, countersink_d: 6 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

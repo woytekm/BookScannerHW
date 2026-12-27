@@ -1,0 +1,15 @@
+partdown 3
+part "Nakładka zacisku tylnego" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 4, infill: 40)
+  or made by print(walls: 4, infill: 40), material "PETG"
+
+  // Upper jaw: presses the top gasket, rests on the sleeves.
+  sketch cap_plan on xy(157.5 mm) { cap = polygon([[150 mm, 164 mm], [282 mm, 164 mm], [282 mm, 30 mm], [316 mm, 30 mm], [316 mm, 190 mm], [150 mm, 190 mm]], corner: 3 mm) - rect(18 mm, 16 mm, center: [200 mm, 184 mm]) }
+  cap = extrude(cap_plan, 6 mm)
+  top_round = fillet(edges(cap.end, cap.sides, convex), 2 mm)
+  screws = hole(cap.end, at: [[165 mm, 183.25 mm], [240 mm, 183.25 mm], [290 mm, 183.25 mm], [308.25 mm, 66 mm], [308.25 mm, 110 mm]], d: 4.5 mm, counterbore_d: 8 mm, counterbore_depth: 3 mm)
+
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

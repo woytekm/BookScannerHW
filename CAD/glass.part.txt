@@ -1,0 +1,15 @@
+partdown 3
+part "Szyba hartowana 600×400×8" {
+  material "Tempered glass" (density: 2500 kg/m3)
+  color "#cfe3e8"
+  bought
+  // why: user wants an off-the-shelf heavy plate needing no shop preparation: a clear tempered hearth/stove floor plate, ground edges, no holes, no glue.
+  designation "Szyba hartowana bezbarwna 600 × 400 × 8 mm, szlifowane krawędzie (podstawa szklana pod kominek)"
+
+  param thick = 8 mm in 7.6..8.4 mm "Grubość szyby"
+  // Underside at z=148 when closed: the pages' focus plane.
+  sketch plan on xy(148 mm) { pane = rect(600 mm, 400 mm, corner: 2 mm, center: [0, -24 mm]) }
+  pane = extrude(plan, thick)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

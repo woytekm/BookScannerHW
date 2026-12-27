@@ -1,0 +1,43 @@
+partdown 3
+part "Oprawa lampy" {
+  material "PETG-CF" (density: 1300 kg/m3)
+  color "#34373c"
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PETG"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // why: lamp low and wide (x=351, 176 above glass; outboard of the glass's swing) so its reflection in the glass falls outside the camera's view.
+  sketch housing_plan on xz { housing = rect(60 mm, 29 mm, corner: 5 mm, center: [352.818 mm, 330.833 mm], turn: -65.4 deg) }
+  housing = extrude(housing_plan, 200 mm, both: true)
+  // Foot that stands on the wing's tip.
+  sketch foot_plan on xz { foot = rect(10 mm, 29 mm, corner: 2 mm, center: [365.723 mm, 302.646 mm], turn: -65.4 deg) }
+  foot = extrude(foot_plan, 90 mm, both: true)
+  sketch pocket_plan on xz { pocket = rect(52 mm, 26.56 mm, center: [351.655 mm, 330.300 mm], turn: -65.4 deg) }
+  board_pocket = cut(pocket_plan, depth: 190 mm, both: true)
+  // why: LED board 180 x 48 mm stands on four bosses, so its terminal and the cooling air have 11 mm behind it.
+  frame board_back = place(origin: [353.319 mm, 0 mm, 331.062 mm], z: [-0.90924, 0, -0.41628], x: [0, 1, 0])
+  sketch boss_plan on board_back { bosses = repeat(circle(d: 8.4 mm), at: [[-84 mm, -18 mm], [84 mm, -18 mm], [-84 mm, 18 mm], [84 mm, 18 mm]]) }
+  bosses = extrude(boss_plan, 12 mm, down: true)
+  board_inserts = hole(board_back, at: [[-84 mm, -18 mm], [84 mm, -18 mm], [-84 mm, 18 mm], [84 mm, 18 mm]], d: 4.2 mm, depth: 8 mm)
+  // Vent slots behind the board, low and high: warm air leaves at the top.
+  frame top_side = place(origin: [346.240 mm, 0 mm, 360.815 mm], z: [-0.41628, 0, 0.90924], x: [0, 1, 0])
+  sketch top_plan on top_side { slots = repeat(rect(26 mm, 7 mm, corner: 3 mm), at: [[-60 mm, 0], [-30 mm, 0], [0, 0], [30 mm, 0], [60 mm, 0]]) }
+  top_vents = cut(top_plan, depth: 5 mm)
+  frame low_side = place(origin: [371.217 mm, 0 mm, 306.261 mm], z: [0.41628, 0, -0.90924], x: [0, 1, 0])
+  sketch low_plan on low_side { slots = repeat(rect(26 mm, 7 mm, corner: 3 mm), at: [[-63 mm, 0], [63 mm, 0]]) }
+  low_vents = cut(low_plan, depth: 5 mm)
+  frame back_side = place(origin: [366.002 mm, 0 mm, 336.869 mm], z: [0.90924, 0, 0.41628], x: [0, 1, 0])
+  sketch back_plan on back_side { slots = repeat(rect(40 mm, 3 mm, corner: 1.4 mm), at: [[-45 mm, 18 mm], [0, 18 mm], [45 mm, 18 mm], [-45 mm, 12 mm], [0, 12 mm], [45 mm, 12 mm], [-45 mm, -18 mm], [0, -18 mm], [45 mm, -18 mm], [-45 mm, -12 mm], [0, -12 mm], [45 mm, -12 mm]]) }
+  back_vents = cut(back_plan, depth: 4 mm)
+  // M4 inserts for the wing's screws, and the cable's way in from the wing to behind the board.
+  frame sole = place(origin: [365.986 mm, 0 mm, 297.268 mm], z: [0.41628, 0, -0.90924], x: [0, 1, 0])
+  wing_inserts = hole(sole, at: [[-32 mm, -5 mm], [32 mm, -5 mm]], d: 5.6 mm, depth: 7.5 mm)
+  cable_way = hole(sole, at: [0, -4 mm], d: 7 mm, depth: 11 mm)
+  frame print_bed = place(origin: [366.002 mm, 0 mm, 336.869 mm], z: [0.90924, 0, 0.41628], x: [0, 1, 0])
+  frame inside = place(origin: [361.407 mm, 0 mm, 307.269 mm], z: [-0.41628, 0, 0.90924], x: [0, 1, 0])
+  sketch notch_plan on inside { notch = rect(12 mm, 20 mm, corner: 2 mm, center: [0, -3.5 mm]) }
+  cable_notch = cut(notch_plan, depth: 6 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,44 @@
+partdown 3
+part "Wkładka na telefon" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 3, infill: 25)
+  or made by print(walls: 3, infill: 25), material "PETG-CF" (density: 1300 kg/m3)
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+  param model: count = 0 in 0..1 "Telefon: 0 = Redmi Note 10 Pro, 1 = Pixel 7"
+  // rough: phone sizes from data sheets by memory and lens places estimated; measure the real phone before printing.
+  let phone_l = [164 mm, 155.6 mm][model]
+  let phone_w = [76.5 mm, 73.2 mm][model]
+  let phone_t = [8.1 mm, 8.7 mm][model]
+  let lens_x = [20 mm, 25 mm][model]
+  let lens_y = [17.5 mm, 20 mm][model]
+
+  // Exchangeable tray: phone lies screen-up on it and slides in from the right until its top meets the left wall.
+  let x0 = -lens_x
+  let y0 = -lens_y
+  sketch floor_plan on xy(601 mm) { floor = polygon([[x0 - 3.5 mm, y0 - 3.5 mm], [x0 + phone_l - 2 mm, y0 - 3.5 mm], [x0 + phone_l - 2 mm, y0 + phone_w + 3.5 mm], [x0 - 3.5 mm, y0 + phone_w + 3.5 mm]], corner: [9 mm, 3 mm, 3 mm, 9 mm]) }
+  floor = extrude(floor_plan, phone_t + 6 mm)
+  sketch bed_plan on xy(616.5 mm) { bed = polygon([[x0 - 0.5 mm, y0 - 0.5 mm], [x0 + phone_l + 9 mm, y0 - 0.5 mm], [x0 + phone_l + 9 mm, y0 + phone_w + 0.5 mm], [x0 - 0.5 mm, y0 + phone_w + 0.5 mm]], corner: [7 mm, 0, 0, 7 mm]) }
+  bed = cut(bed_plan, depth: 12.5 mm)
+  // why: no lens position is confirmed yet, so the window covers the whole camera corner.
+  sketch window_plan on xy(605 mm) {
+    window = polygon([[x0 + 5 mm, y0 + 5 mm], [22 mm, y0 + 5 mm], [22 mm, [28 mm, 48 mm][model]], [x0 + 5 mm, [28 mm, 48 mm][model]]], corner: 5 mm)
+    saving = rect(90 mm, 46 mm, corner: 12 mm, center: [82 mm, y0 + phone_w / 2])
+  }
+  windows = cut(window_plan, depth: 6 mm)
+  // Ears reach up to the frame, M3 inserts from above.
+  sketch ear_plan on xy(601 mm) {
+    ears = rect(14 mm, 35.5 mm + y0, center: [44 mm, (y0 - 35.5 mm) / 2]) + rect(14 mm, 35.5 mm + y0, center: [122 mm, (y0 - 35.5 mm) / 2]) + rect(14 mm, 77.5 mm - y0 - phone_w, center: [44 mm, (y0 + phone_w + 77.5 mm) / 2]) + rect(14 mm, 77.5 mm - y0 - phone_w, center: [122 mm, (y0 + phone_w + 77.5 mm) / 2])
+    phone_room = rect(200 mm, phone_w + 1 mm, center: [80 mm, y0 + phone_w / 2])
+    outline = ears - phone_room
+  }
+  ears = extrude(ear_plan, 15 mm)
+  // why: 45 degree undercut keeps the rear ears clear of the lid's swing.
+  sketch ear_cut on yz { swing = polygon([[67.5 mm, 600 mm], [82.5 mm, 600 mm], [82.5 mm, 615 mm]]) }
+  ear_relief = cut(ear_cut)
+  frame print_bed = place(origin: [60 mm, 20 mm, 601 mm], z: [0, 0, -1], x: [1, 0, 0])
+  inserts = hole(ears.end, at: [[44 mm, -30.5 mm], [122 mm, -30.5 mm], [44 mm, 72.5 mm], [122 mm, 72.5 mm]], d: 4.2 mm, depth: 6 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,25 @@
+partdown 3
+part "Blokada otwartej szyby" {
+  material "PETG"
+  color "#e07b39"
+  made by print(walls: 5, infill: 50)
+  or made by print(walls: 5, infill: 50), material "PETG-CF" (density: 1300 kg/m3)
+  // Coordinates are those of the whole scanner with the latch down: x across, -y to the front, table top at z=30.
+
+  // why: the struts alone hold the open glass only lightly. This hook falls behind the loop on the handle by its own weight, and a hand lifts it to close the lid. Prints flat, so the layers run along the pull.
+  sketch side on yz(22.8 mm) {
+    eye = circle(d: 20 mm, center: [266 mm, 580 mm])
+    neck = polygon([[256 mm, 580 mm], [276 mm, 580 mm], [290 mm, 588 mm], [290 mm, 600.7 mm], [240 mm, 606 mm], [226 mm, 606 mm], [226 mm, 594 mm], [246 mm, 594 mm]], corner: [0, 0, 3 mm, 2 mm, 4 mm, 0, 0, 6 mm])
+    // The slope lets the closing loop push the hook up; its back face holds the loop.
+    hook = polygon([[210.3 mm, 594 mm], [218 mm, 580.5 mm], [220 mm, 580.5 mm], [220 mm, 594 mm], [227 mm, 594 mm], [227 mm, 606 mm], [219 mm, 625 mm], [168 mm, 625 mm], [168 mm, 620 mm], [210.3 mm, 620 mm]], corner: [0, 0.8 mm, 0.8 mm, 0, 0, 3 mm, 4 mm, 2 mm, 2 mm, 4 mm])
+    outline = eye + neck + hook
+  }
+  body = extrude(side, 8 mm)
+  // Finger tab beside the arm, above the handle: a thumb lifts it while the hand holds the grip.
+  sketch tab_plan on yz(22.8 mm) { tab = rect(24 mm, 5 mm, corner: 1.5 mm, center: [180 mm, 622.5 mm]) }
+  tab = extrude(tab_plan, 32 mm)
+  pivot_hole = hole(body.end, at: [[266 mm, 580 mm]], d: 5.4 mm)
+  frame print_bed = place(body.start, at: [-230 mm, 600 mm])
+
+  frame pivot = place(origin: [0, 266 mm, 580 mm], z: [-1, 0, 0], x: [0, 1, 0])
+}

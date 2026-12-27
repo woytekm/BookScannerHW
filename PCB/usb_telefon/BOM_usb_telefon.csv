@@ -1,0 +1,5 @@
+﻿Oznaczenie;Część;Obudowa / plik;Ilość na płytkę;Liczba płytek;Zapas;Do zamówienia;Uwagi
+F1;Bezpiecznik PTC 2 A, 8 V (Bourns MF-MSMF200/8X);1812;1;1;1;2;Ten sam co na płytkach lamp.
+J1;Złącze śrubowe 2-pin 5,08 mm (Phoenix MKDS 1,5/2-5,08);THT 5,08 mm;1;1;0;1;
+J2;Gniazdo USB-A do druku, kątowe (Molex 67643);THT;1;1;0;1;Przy zamienniku porównaj rozstaw pinów i nóżek.
+PCB;Płytka FR4 1,6 mm, 2 warstwy, 18 × 34 mm;usb_telefon_gerber_JLCPCB.zip;1;1;0;1;Można zamówić razem z płytkami lamp.

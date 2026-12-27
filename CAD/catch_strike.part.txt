@@ -1,0 +1,14 @@
+partdown 3
+part "Kontra stalowa Ø12" {
+  material "1018 steel"
+  color "#7d838a"
+  bought
+  designation "Podkładka stalowa do magnesu Ø12 × 2 mm, otwór stożkowy M3"
+
+  // why: top at z=139.5 leaves a 1 mm gap to the magnet when the glass sits on its stops, which should keep the pull at the handle low.
+  sketch plan on xy(137.5 mm) { disc = circle(d: 12 mm, center: [291 mm, -228 mm]) }
+  disc = extrude(plan, 2 mm)
+  screw_seat = hole(disc.end, at: [[291 mm, -228 mm, 139.5 mm]], d: 3.4 mm, countersink_d: 6.5 mm)
+
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

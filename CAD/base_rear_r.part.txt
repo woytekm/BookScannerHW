@@ -1,0 +1,158 @@
+partdown 3
+part "Spód, tył z zasilaczem" {
+  material "PETG V0" (density: 1290 kg/m3)
+  color "#34373c"
+  // why: this part holds the 230 V supply and wiring, so it is meant to be printed in a self-extinguishing (UL94 V-0) filament.
+  made by print(walls: 3, infill: 20)
+  or made by print(walls: 3, infill: 20), material "PETG-CF" (density: 1300 kg/m3), warning "Zwykły PETG nie jest samogasnący, a tu jest 230 V"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  // why: hides the only cross beam (3030) and gives the column its root; the beam carries hinges and gas struts, so the print only holds it in place.
+  param bore = 26 mm in 25.8..26.6 mm "Średnica tulei (wewn.)"
+  param rib_w = 4 mm in 3.2..8 mm "Grubość żeber"
+
+  param seat_z = 92 mm in 84..98 mm "Wysokość gniazda sprężyny (niżej = słabszy docisk)"
+
+  sketch plan on xy(36 mm) {
+    joint = rect(320 mm, 6 mm, center: [160 mm, 75 mm])
+    side = rect(6 mm, 266 mm, center: [317 mm, 205 mm])
+    centre = rect(6 mm, 198 mm, center: [3 mm, 171 mm])
+    arc_a = stroke([35 mm, 130 mm], arc([195 mm, 130 mm], through: [115 mm, 160 mm]), width: rib_w)
+    arc_b = stroke([195 mm, 130 mm], arc([317 mm, 130 mm], through: [256 mm, 158 mm]), width: rib_w)
+    stop_tie = stroke([[115 mm, 75 mm], [115 mm, 160 mm]], width: rib_w)
+    ties = stroke([[35 mm, 75 mm], [35 mm, 179 mm]], width: rib_w) + stroke([[195 mm, 75 mm], [195 mm, 179 mm]], width: rib_w) + stroke([[115 mm, 158 mm], [115 mm, 179 mm]], width: rib_w) + stroke([[256 mm, 156 mm], [256 mm, 179 mm]], width: rib_w)
+    pad = circle(d: 24 mm, center: [304 mm, 112 mm]) & rect(40 mm, 34 mm, center: [300 mm, 112 mm])
+    seats = circle(d: 33 mm, center: [35 mm, 130 mm]) + circle(d: 33 mm, center: [195 mm, 130 mm])
+    outline = joint + side + centre + arc_a + arc_b + ties + stop_tie + pad + seats
+  }
+  ribs = extrude(plan, 18 mm)
+
+  // Floor under the beam and the bay behind it.
+  sketch floor_plan on xy(36 mm) { floor = polygon([[0, 177 mm], [320 mm, 177 mm], [320 mm, 338 mm], [0, 338 mm]], corner: [0, 0, 5 mm, 0]) }
+  floor = extrude(floor_plan, 4 mm)
+  // why: heel 50 mm behind the housing, so a push on the open lid or the column should not tip the light base backward.
+  sketch heel_plan on yz(284 mm) { heel = polygon([[300 mm, 36 mm], [376 mm, 36 mm], [376 mm, 48 mm], [337 mm, 72 mm], [300 mm, 72 mm]], corner: [0, 2 mm, 5 mm, 14 mm, 0]) }
+  heel = extrude(heel_plan, 28 mm)
+  // Openings under the beam save material.
+  sketch under_plan on xy(41 mm) { gaps = repeat(slot(from: [-18 mm, 0], to: [18 mm, 0], width: 18 mm), at: [[42 mm, 197 mm], [106 mm, 197 mm], [170 mm, 197 mm], [234 mm, 197 mm]]) }
+  gaps = cut(under_plan, depth: 6 mm)
+  // Walls each side of the beam (y 182..212), kept below its top.
+  sketch trough_plan on xy(36 mm) { front_wall = rect(320 mm, 4.6 mm, center: [160 mm, 179.5 mm]) + rect(320 mm, 3.2 mm, center: [160 mm, 213.8 mm]) }
+  trough = extrude(trough_plan, 35 mm)
+  // Rounded windows in the front wall, between the beam's screws.
+  sketch arch_plan on xz(-177 mm) { arches = repeat(rect(34 mm, 20 mm, corner: 9 mm), at: [[30 mm, 56 mm], [114 mm, 56 mm], [158 mm, 56 mm], [202 mm, 56 mm], [246 mm, 56 mm]]) }
+  arches = cut(arch_plan, depth: 5 mm)
+  // Bay walls.
+  sketch bay_plan on xy(36 mm) { bay = polygon([[0, 217 mm], [320 mm, 217 mm], [320 mm, 338 mm], [0, 338 mm]], corner: [0, 0, 5 mm, 0]) - polygon([[-1 mm, 216 mm], [314 mm, 216 mm], [314 mm, 335 mm], [-1 mm, 335 mm]], corner: [0, 0, 3 mm, 0]) }
+  bay = extrude(bay_plan, 48 mm)
+
+  // Room for the cover's end wall.
+  sketch step_plan on yz(330 mm) { step = rect(20 mm, 30 mm, center: [217 mm, 86.1 mm]) }
+  step = cut(step_plan, depth: 40 mm)
+
+  // Column root: half of the socket, 110 mm tall, with ribs to the beam and to the side.
+  sketch root_plan on xy(36 mm) { root = polygon([[0, 270 mm], [26 mm, 270 mm], [26 mm, 330 mm], [0, 330 mm]], corner: [0, 8 mm, 8 mm, 0]) }
+  root = extrude(root_plan, 114 mm)
+  sketch rib_plan on yz { web = polygon([[210 mm, 38 mm], [275 mm, 38 mm], [275 mm, 96 mm], [222 mm, 70 mm], [210 mm, 70 mm]]) }
+  root_web = extrude(rib_plan, 8 mm)
+  sketch rib_side_plan on xz(-304 mm) { web = polygon([[20 mm, 38 mm], [64 mm, 38 mm], [20 mm, 96 mm]]) }
+  root_side = extrude(rib_side_plan, 8 mm)
+
+  // Posts for the cover's M3 screws.
+  sketch post_plan on xy(36 mm) { posts = repeat(circle(d: 9 mm), at: [[48 mm, 320 mm], [298 mm, 320 mm], [310.5 mm, 247 mm], [60 mm, 247 mm]]) }
+  posts = extrude(post_plan, 61.2 mm)
+  sketch pad_plan on xy(36 mm) { pad = circle(d: 15 mm, center: [48 mm, 322 mm]) }
+  pads = extrude(pad_plan, 13 mm)
+  cover_inserts = hole(posts.end, at: [[48 mm, 320 mm], [298 mm, 320 mm], [310.5 mm, 247 mm], [60 mm, 247 mm]], d: 4.2 mm, depth: 7 mm)
+
+  sketch sleeve_plan on xy(36 mm) { sleeves = circle(d: 33 mm, center: [35 mm, 130 mm]) + circle(d: 33 mm, center: [195 mm, 130 mm]) }
+  sleeves = extrude(sleeve_plan, 62 mm)
+  guides = hole(sleeves.end, at: [[35 mm, 130 mm], [195 mm, 130 mm]], d: bore, depth: 57 mm)
+  mouths = chamfer(edges(sleeves.end, guides.wall), 1 mm)
+
+  // why: the springs are short and wide (Ø20 x 71 mm) while the plate travels 40 mm, so each stands on a pillar that the hollow piston slides over.
+  sketch pillar_plan on xy(40 mm) { pillars = circle(d: 20.6 mm, center: [35 mm, 130 mm]) + circle(d: 20.6 mm, center: [195 mm, 130 mm]) }
+  pillars = extrude(pillar_plan, seat_z - 40 mm)
+  // why: the pillar's rim carries the Ø20 spring's last coil (Ø18 inside); this peg keeps it centered.
+  sketch peg_plan on pillars.end { pegs = circle(d: 16.4 mm, center: [35 mm, 130 mm]) + circle(d: 16.4 mm, center: [195 mm, 130 mm]) }
+  pegs = extrude(peg_plan, 6 mm)
+  peg_edge = chamfer(edges(pegs.end, pegs.sides), 1.5 mm)
+
+  // why: stop tower for the cradle plate: the head of the plate's hanging M4 screw meets this ceiling at the top of the travel.
+  sketch tower_plan on xy(36 mm) { tower = circle(d: 17 mm, center: [115 mm, 96 mm]) }
+  stop_tower = extrude(tower_plan, 58.6 mm)
+  sketch tower_bore_plan on xy(86.6 mm) { bore = circle(d: 10 mm, center: [115 mm, 96 mm]) }
+  stop_bore = cut(tower_bore_plan, depth: 60 mm)
+  sketch tower_hole_plan on xy(100 mm) { way = circle(d: 5 mm, center: [115 mm, 96 mm]) }
+  stop_way = cut(tower_hole_plan, depth: 20 mm)
+
+  // Room for the supply where the heel reaches into the bay.
+  sketch room_plan on xy(90 mm) { room = rect(100 mm, 82.8 mm, center: [255.9 mm, 273 mm]) }
+  supply_room = cut(room_plan, depth: 50 mm)
+  // why: posts and printed clips hold the supply by its case, so no screw goes into it and none can reach live parts. Body x 206.4..305.4, y 232..314.
+  sketch clip_plan on xy(36 mm) { posts = rect(14 mm, 9 mm, center: [220 mm, 227.2 mm]) + rect(14 mm, 11 mm, center: [220 mm, 319.9 mm]) + rect(9.6 mm, 14 mm, center: [310.6 mm, 273 mm]) }
+  clip_posts = extrude(clip_plan, 35 mm)
+  clip_inserts = hole(clip_posts.end, at: [[220 mm, 227.2 mm], [220 mm, 320.4 mm], [309.8 mm, 273 mm]], d: 4.2 mm, depth: 7 mm)
+  // Second post for the guard over the mains terminals.
+  sketch guard_post_plan on xy(36 mm) { post = circle(d: 9 mm, center: [200 mm, 321 mm]) }
+  guard_post = extrude(guard_post_plan, 35 mm)
+  guard_insert = hole(guard_post.end, at: [[200 mm, 321 mm]], d: 4.2 mm, depth: 7 mm)
+  // why: divider between 230 V (behind it) and 5 V (in front of it). LRS-50 datasheet, case 239A: terminals from the rear are L 298, N 288.5, PE 279, -V 269.5, +V 260, so the wall stands between PE and -V and runs up to the terminal block.
+  sketch divider_plan on xy(36 mm) { wall = rect(199.4 mm, 2.6 mm, center: [105.7 mm, 274.2 mm]) }
+  divider = extrude(divider_plan, 60 mm)
+  sketch notch_plan on xz(-267 mm) { notch = rect(8 mm, 10 mm, corner: 2 mm, center: [40 mm, 95 mm]) }
+  pe_notch = cut(notch_plan, depth: 12 mm)
+  // Rack for three in-line blade fuse holders, on the 5 V side.
+  sketch rack_plan on xy(36 mm) { fins = repeat(rect(26 mm, 1.8 mm), at: [[142 mm, 217.4 mm], [142 mm, 231.4 mm], [142 mm, 245.4 mm], [142 mm, 260.4 mm]]) }
+  fuse_rack = extrude(rack_plan, 18 mm)
+  // Cable-tie anchors: every wire gets tied down beside its terminals.
+  sketch tie_plan on xy(36 mm) { blocks = repeat(rect(12 mm, 4 mm), at: [[186 mm, 285 mm], [186 mm, 240 mm], [104 mm, 285 mm], [104 mm, 240 mm]]) }
+  tie_blocks = extrude(tie_plan, 13 mm)
+  sketch tie_hole_plan on xz(-236 mm) { ways = rect(5.5 mm, 3.5 mm, center: [186 mm, 44 mm]) + rect(5.5 mm, 3.5 mm, center: [104 mm, 44 mm]) }
+  tie_holes = cut(tie_hole_plan, depth: 54 mm)
+
+  // Column pocket and the beam's way out through the end wall.
+  sketch column_plan on xy(155 mm) { column = rect(30.4 mm, 30.4 mm, center: [0, 300 mm]) }
+  column_pocket = cut(column_plan, depth: 115 mm)
+  sketch beam_plan on yz { beam = rect(30.4 mm, 32 mm, center: [197 mm, 56 mm]) }
+  beam_way = cut(beam_plan)
+
+  // Bolts: M5 to the other half and to the front, M6 into T-nuts in column and beam, M4 to the side wing.
+  frame centre_face = place(origin: [0, 0, 0], z: [-1, 0, 0], x: [0, 1, 0])
+  centre_bolts = hole(centre_face, at: [[150 mm, -48 mm], [245 mm, -52 mm]], d: 5.4 mm, depth: 9 mm)
+  frame front_face = place(origin: [0, 72 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  front_bolts = hole(front_face, at: [[70 mm, 47 mm], [160 mm, 47 mm], [292 mm, 47 mm]], d: 5.4 mm, depth: 9 mm)
+  frame root_face = place(origin: [26 mm, 300 mm, 0], z: [1, 0, 0], x: [0, 1, 0])
+  column_screws = hole(root_face, at: [[0, 112 mm], [0, 138 mm]], d: 6.4 mm, depth: 12 mm, counterbore_d: 12 mm, counterbore_depth: 3 mm)
+  // why: both aluminium profiles run beside the mains, so each gets a screw for the protective earth (PE): column through the root's side, beam through the trough's back wall. The openings go right through the plastic, so each lug and its toothed washer clamp straight onto the scraped aluminium.
+  sketch column_earth_plan on yz(40 mm) { way = rect(26 mm, 16 mm, corner: 5 mm, center: [295 mm, 85 mm]) }
+  column_earth = cut(column_earth_plan, depth: 24.9 mm)
+  sketch earth_plan on xz(-212 mm) { way = rect(16 mm, 26 mm, center: [80 mm, 60 mm]) }
+  beam_earth = cut(earth_plan, depth: 3.8 mm)
+  frame trough_face = place(origin: [0, 177 mm, 0], z: [0, -1, 0], x: [1, 0, 0])
+  beam_screws = hole(trough_face, at: [[70 mm, 55 mm], [285 mm, 55 mm]], d: 6.4 mm, depth: 6 mm)
+  frame end_face = place(origin: [320 mm, 0, 0], z: [1, 0, 0], x: [0, 1, 0])
+  wing_screws = hole(end_face, at: [[169 mm, 50 mm], [234 mm, 72 mm]], d: 5.4 mm, depth: 7 mm)
+  // why: lamp cables stay inside, from the bay through the end wall into the wing.
+  cable_way = hole(end_face, at: [228 mm, 52 mm], d: 8 mm, depth: 7 mm)
+  // Two ways to the left half: USB cable, left lamp cable.
+  usb_way = hole(centre_face, at: [225 mm, -48 mm], d: 9 mm, depth: 9 mm)
+  lamp_way = hole(centre_face, at: [225 mm, -61 mm], d: 8 mm, depth: 9 mm)
+  // Intake vents (2.5 mm) under the supply's closed part, clear of its terminals.
+  sketch vent_plan on xy(41 mm) { slots = repeat(rect(2.5 mm, 60 mm, corner: 1.2 mm), at: row(from: [235 mm, 273 mm], to: [299 mm, 273 mm], count: 10)) }
+  vents = cut(vent_plan, depth: 6 mm)
+  // why: warm air leaves through the back wall, not the roof: a dropped clip or a spilled drink should not reach the 230 V terminals. The baffle behind the slots blocks the straight way in; air passes over its top.
+  sketch out_plan on xz(-333 mm) { slots = repeat(rect(2.5 mm, 22 mm, corner: 1.2 mm), at: row(from: [234 mm, 61 mm], to: [278 mm, 61 mm], count: 10)) }
+  rear_vents = cut(out_plan, depth: 8 mm)
+  sketch baffle_plan on xy(36 mm) { baffle = rect(58 mm, 2 mm, center: [257 mm, 327 mm]) }
+  baffle = extrude(baffle_plan, 42 mm)
+  // why: fused, switched IEC C14 module, so mains never runs on open wires.
+  sketch inlet_plan on xz(-330 mm) { inlet = rect(47.5 mm, 27.5 mm, center: [150 mm, 62 mm]) }
+  inlet_hole = cut(inlet_plan, depth: 12 mm)
+  frame under = place(origin: [0, 0, 36 mm], z: [0, 0, -1], x: [1, 0, 0])
+  frame print_bed = place(origin: [150 mm, 0, 36 mm], z: [0, 0, -1], x: [1, 0, 0])
+  foot_inserts = hole(under, at: [[304 mm, -112 mm], [298 mm, -361 mm], [48 mm, -322 mm]], d: 5.6 mm, depth: 9 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}

@@ -1,0 +1,12 @@
+partdown 3
+part "Odbój szyby" {
+  material "TPU" (density: 1210 kg/m3)
+  color "#2a2b2e"
+  made by print
+
+  // why: soft pad on the stop arm; the open glass rests on it at 92 deg.
+  sketch pad_plan on xz(-198 mm) { pad = rect(30 mm, 30 mm, corner: 4 mm, center: [0, 495 mm]) - circle(d: 12 mm, center: [0, 500 mm]) }
+  pad = extrude(pad_plan, 6 mm, down: true)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

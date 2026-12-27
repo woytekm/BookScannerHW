@@ -1,0 +1,32 @@
+{
+ "v": 1,
+ "createdOnFiles": {
+  "v": 1,
+  "at": "2026-12-27T11:40:00Z"
+ },
+ "title": "Skaner do książek 2×A4",
+ "units": "metric",
+ "couldInjure": true,
+ "risks": [
+  "injury"
+ ],
+ "suggest": [
+  {
+   "title": "Try it",
+   "about": "Rozłóż książkę i dociśnij szybą"
+  },
+  {
+   "title": "Build it",
+   "about": "Druk, dwa profile i zakupy"
+  },
+  {
+   "title": "Check glare",
+   "about": "Estimate: odblask lamp w szybie"
+  },
+  {
+   "title": "Test column",
+   "about": "Czy ramię nie drży z telefonem?"
+  }
+ ],
+ "safetyCheck": {"risks":["injury"],"outcome":"done","at":"2026-12-27T18:57:04.342Z"}
+}

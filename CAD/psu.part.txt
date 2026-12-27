@@ -1,0 +1,14 @@
+partdown 3
+part "Zasilacz 5 V 10 A" {
+  material "Steel housing" (density: 1300 kg/m3)
+  color "#a7acb2"
+  bought
+  designation "MeanWell LRS-50-5 (5 V, 10 A)"
+  mass 190 g
+
+  // why: terminals face the column (-x). By the datasheet L, N and PE then lie behind the divider (y 298, 288.5, 279), and -V and +V in front of it (y 269.5, 260).
+  sketch plan on xy(41 mm) { body = rect(99 mm, 82 mm, center: [255.9 mm, 273 mm]) }
+  body = extrude(plan, 30 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+}

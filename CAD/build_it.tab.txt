@@ -1,0 +1,817 @@
+{
+ "title": "Build it",
+ "about": "Druk, dwa profile 3030 i zakupy, krok po kroku",
+ "show": "build",
+ "format": "4.160",
+ "tools": [
+  "Klucze imbusowe 2,5–6 mm",
+  "Klucz płaski 8 mm",
+  "Gwintownik M8",
+  "Lutownica z grotem do insertów",
+  "Lutownica do elektroniki",
+  "Miara i kątownik",
+  "Nożyk"
+ ],
+ "inputs": [],
+ "buy": [
+  {
+   "name": "{material} filament",
+   "parts": [
+    "arm.part",
+    "base_front.part",
+    "base_rear_l.part",
+    "base_rear_r.part",
+    "bumper.part",
+    "column_skin.part",
+    "cradle_plate.part",
+    "diffuser.part",
+    "foot.part",
+    "handle.part",
+    "handle_cap.part",
+    "hinge_block.part",
+    "lamp_head.part",
+    "lamp_wing.part",
+    "lid_cap_corner.part",
+    "lid_cap_rear.part",
+    "lid_clamp_corner.part",
+    "lid_clamp_rear.part",
+    "phone_frame.part",
+    "phone_insert.part",
+    "rear_cover_l.part",
+    "rear_cover_r.part",
+    "usb_cover.part",
+    "psu_clip.part",
+    "lid_latch.part",
+    "terminal_guard.part"
+   ],
+   "note": "Około {parts.mass as mass}, na: {parts}\nPETG V0 to filament samogasnący (UL94 V-0): idzie na część z zasilaczem, jej osłonę i osłonę zacisków.",
+   "inputs": [
+    "material = PETG-CF or PETG V0 or PETG or TPU or ABS"
+   ]
+  },
+  {
+   "name": "Śruba M5 × 25 mm z nakrętką samokontrującą i 2 podkładkami",
+   "count": 10,
+   "note": "Skręcają cztery części spodu."
+  },
+  {
+   "name": "Śruba imbusowa M6 × 16 mm + nakrętka T M6 (rowek 8)",
+   "count": 4,
+   "note": "Stopa kolumny: krótsze ledwo sięgają przez plastik."
+  },
+  {
+   "name": "Śruba imbusowa M6 × 12 mm + nakrętka T M6 (rowek 8)",
+   "count": 16,
+   "note": "4 belka, 4 zawiasy, 6 wysięgnik, 2 uziemienie profili (te z płaską podkładką). Najlepiej nakrętki z kulką sprężynującą."
+  },
+  {
+   "name": "Śruba imbusowa M8 × 40 mm",
+   "count": 2,
+   "note": "Skrzydła do czół belki: najpierw nagwintuj otwór w profilu gwintownikiem M8."
+  },
+  {
+   "name": "Insert mosiężny wtapiany M4 (Ø 5,6 × 6 mm)",
+   "count": 47,
+   "note": "16 zaciski szyby, 8 łączniki ramy szyby, 4 ograniczniki płyt, 4 rama telefonu, 4 lampy, 10 stopki, 1 blokada szyby."
+  },
+  {
+   "name": "Śruba imbusowa M4 × 20 mm",
+   "count": 25,
+   "note": "16 szyba, 4 rama telefonu, 4 lampy, 1 ogranicznik blokady szyby."
+  },
+  {
+   "name": "Śruba M5 × 60 mm z nakrętką samokontrującą i 2 podkładkami",
+   "count": 5,
+   "note": "4 skrzydła do spodu, na wylot. 1 oś blokady szyby (daj dodatkową podkładkę między hak a wysięgnik)."
+  },
+  {
+   "name": "Siłownik gazowy UNIS003: 100 N, 195 mm, skok 60 mm, gwinty M6",
+   "count": 2,
+   "note": "Na Allegro. Końcówek kulowych z zestawu nie użyjesz."
+  },
+  {
+   "name": "Płaskie oczko M6 z otworem Ø6 do sprężyny gazowej, grubość do 12 mm",
+   "count": 4,
+   "note": "Po 2 na siłownik."
+  },
+  {
+   "name": "Śruba M6 × 60 mm z niskim łbem kulistym, nakrętką samokontrującą i 2 podkładkami",
+   "count": 2,
+   "note": "Dolne osie sprężyn gazowych, na wylot przez skrzydło. Długość sprawdź na przymiarce."
+  },
+  {
+   "name": "Śruba M4 × 10 mm",
+   "count": 18,
+   "note": "10 stopki, 8 łączniki ramy szyby (te z łbem imbusowym Ø7)."
+  },
+  {
+   "name": "Insert mosiężny wtapiany M3 (Ø 4 × 5,7 mm)",
+   "count": 30,
+   "note": "8 osłony, 8 płytki LED, 4 wkładka telefonu, 2 pokrywka USB, 4 magnesy i kontry, 4 zasilacz i osłona zacisków."
+  },
+  {
+   "name": "Śruba M3 × 10 mm",
+   "count": 24,
+   "note": "Osłony, płytki LED, wkładka telefonu, zaczepy zasilacza i osłona zacisków."
+  },
+  {
+   "name": "Śruba M3 × 8 mm stożkowa",
+   "count": 6,
+   "note": "Magnesy, kontry i pokrywka USB."
+  },
+  {
+   "name": "Tulejka dystansowa stalowa Ø6 / Ø4,2 × 11 mm",
+   "count": 16,
+   "note": "W ścianki zacisków: śruba dociska tulejkę, nie szybę."
+  },
+  {
+   "name": "Wkręt do drewna 4 × 35 mm z łbem walcowym lub kulistym",
+   "count": 2,
+   "note": "Mocują przód skanera do blatu. W blat wchodzi ok. 19 mm: przy cieńszym blacie weź krótsze."
+  },
+  {
+   "name": "Śruba M5 × 40 mm z nakrętką samokontrującą",
+   "count": 2,
+   "note": "Osie zawiasów szyby."
+  },
+  {
+   "name": "Insert mosiężny wtapiany M6 (Ø 8 × 12 mm) + śruba M6 z niskim łbem kulistym × 25 mm z 2 podkładkami",
+   "count": 2,
+   "note": "Górne osie sprężyn gazowych. Łeb musi być niski: nad nim przechodzi skrzydło."
+  },
+  {
+   "name": "Podkładka M3 stalowa, cienka",
+   "count": 6,
+   "note": "Regulacja kontr pod magnesami."
+  },
+  {
+   "name": "Gniazdo IEC C14 z bezpiecznikiem i włącznikiem (47,5 × 27,5 mm)",
+   "count": 1,
+   "note": "Typ wciskany na zatrzaski, do ścianki 3 mm: spód nie ma otworów na śruby gniazda. Bezpiecznik zwłoczny 1 A."
+  },
+  {
+   "name": "Przewód zasilający 230 V z wtyczką",
+   "count": 1
+  },
+  {
+   "name": "Przewód 2 × 0,75 mm², czerwono-czarny",
+   "count": 1,
+   "note": "Około 4 m: osobny odcinek od bezpiecznika do każdej lampy i do gniazda USB."
+  },
+  {
+   "name": "Przewody 230 V w izolacji 0,75 mm²: brązowy, niebieski, żółto-zielony",
+   "count": 1,
+   "note": "Po ok. 0,5 m: gniazdo IEC → zasilacz i PE do profili. Dobór niech potwierdzi elektryk."
+  },
+  {
+   "name": "Izolowane konektory i końcówki oczkowe M4/M6, opaski kablowe",
+   "count": 1,
+   "note": "Gniazdo IEC, zaciski zasilacza, 2 oczka M6 z podkładkami ząbkowanymi do uziemienia profili, opaski do kotew w spodzie."
+  },
+  {
+   "name": "Kabel USB-A → USB-C, 0,5 m",
+   "count": 1
+  },
+  {
+   "name": "Elementy płytek LED wg schematu",
+   "count": 2,
+   "note": "Lista w osobnym BOM-ie płytki."
+  },
+  {
+   "name": "Klej do gwintów, średni (niebieski)",
+   "count": 1,
+   "note": "Śruby ograniczników płyt."
+  }
+ ],
+ "making": [
+  {
+   "parts": [
+    "led_board.part"
+   ],
+   "inputs": [
+    "method = Solder"
+   ],
+   "steps": [
+    {
+     "title": "Polutuj płytki LED",
+     "note": "Według schematu płytki LED.\nNajpierw rezystory, potem diody, na końcu złącze.\nSprawdź ją z ładowarki USB 5 V (min. 2 A) albo zasilacza laboratoryjnego z ograniczeniem prądu, nigdy z odkrytego zasilacza MeanWell.\nMają świecić wszystkie 16 diod. Jeśli któraś nie świeci, odłącz prąd i szukaj zwarcia: jej rezystor może się przegrzewać.",
+     "do": {
+      "tool": "soldering_iron",
+      "on": "all"
+     }
+    }
+   ]
+  }
+ ],
+ "steps": [
+  {
+   "title": "Skręć cztery części spodu",
+   "note": "Najpierw wtop inserty M4 od spodu (stopki) i M3 w słupki osłon i zaczepów zasilacza.\nSkręć połówki śrubami M5 × 25, na równym blacie.",
+   "moves": [
+    {
+     "add": "base_rear_l",
+     "on": "base_rear_r",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "base_front_r",
+     "on": "base_rear_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "base_front_l",
+     "on": "base_rear_l",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć stopki",
+   "note": "Odwróć spód. 10 stopek z TPU, śruby M4 × 10.\nDwie skrajne tylne idą na wystające pięty.",
+   "moves": [
+    {
+     "add": [
+      "foot_1",
+      "foot_2",
+      "foot_3",
+      "foot_4",
+      "foot_5",
+      "foot_6",
+      "foot_7",
+      "foot_8",
+      "foot_9",
+      "foot_10"
+     ],
+     "on": "base_front_r",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key",
+     "up": "-z"
+    }
+   ]
+  },
+  {
+   "title": "Włóż sprężyny i płyty kołyski",
+   "note": "Wtop po 2 inserty M4 od spodu każdej płyty.\n8 sprężyn, po 4 na płytę: postaw każdą na słupku w środku tulei i nałóż płyty, tłoczki wchodzą w tuleje.\nPrzed drukiem spodu zmierz sprężyny: drut 1 mm, Ø 20 mm, długość 71 mm. Sprawdź jedną na wadze kuchennej: ściśnięta o 40 mm powinna pokazać ok. 600–730 g.\nNaciśnij płytę: ma chodzić równo, bez zacinania. Jeśli trze, przeszlifuj tłoczki.",
+   "moves": [
+    {
+     "add": "spring_1",
+     "on": "base_front_r",
+     "from": "+z"
+    },
+    {
+     "add": "spring_2",
+     "on": "base_front_r",
+     "from": "+z"
+    },
+    {
+     "add": "spring_3",
+     "on": "base_front_r",
+     "from": "+z"
+    },
+    {
+     "add": "spring_4",
+     "on": "base_front_r",
+     "from": "+z"
+    },
+    {
+     "add": "spring_5",
+     "on": "base_front_r",
+     "from": "+z"
+    },
+    {
+     "add": "spring_6",
+     "on": "base_front_r",
+     "from": "+z"
+    },
+    {
+     "add": "spring_7",
+     "on": "base_front_r",
+     "from": "+z"
+    },
+    {
+     "add": "spring_8",
+     "on": "base_front_r",
+     "from": "+z"
+    },
+    {
+     "add": "plate_left",
+     "on": "spring_1",
+     "from": "+z",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    },
+    {
+     "add": "plate_right",
+     "on": "spring_7",
+     "from": "+z",
+     "slide": [
+      0,
+      0,
+      "30 mm"
+     ]
+    }
+   ]
+  },
+  {
+   "title": "Wkręć ograniczniki płyt",
+   "note": "Połóż spód na boku i przytrzymaj płyty. Od dołu, przez wieżyczki, wkręć śruby M4 × 60 w inserty, do oporu, z klejem do gwintów.\nDługi klucz imbusowy 3 mm.\nPłyty mają się zatrzymywać same, ok. 4 mm nad poziomem szyby.",
+   "moves": [
+    {
+     "add": [
+      "stop_rl",
+      "stop_fl"
+     ],
+     "on": "plate_left",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": [
+      "stop_rr",
+      "stop_fr"
+     ],
+     "on": "plate_right",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Włóż belkę i kolumnę",
+   "note": "Nagwintuj M8 w obu czołach belki. Wsuń nakrętki T: 4 z przodu, 4 na górze pod zawiasy i 1 z tyłu do uziemienia.\nW prawy rowek kolumny wsuń 1 dodatkową nakrętkę na uziemienie, najniżej.\nBelka wystaje równo po 12 mm z każdej strony.\nKolumnę wstaw w gniazdo do dna i skręć 4 śrubami M6 × 16. Sprawdź kątownikiem pion.",
+   "moves": [
+    {
+     "add": "beam",
+     "on": "base_rear_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key",
+     "up": "+z"
+    },
+    {
+     "add": "upright",
+     "on": "base_rear_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Zamontuj zasilacz i uziemienie",
+   "note": "Wtyczka cały czas odłączona. Połączenia 230 V niech wykona lub sprawdzi osoba z uprawnieniami elektrycznymi, zanim włączysz prąd.\nWsuń zasilacz zaciskami w stronę kolumny i przykręć 2 zaczepy na słupkach. Żadna śruba nie wchodzi w obudowę zasilacza.\nKolejność według karty LRS-50, licząc od tyłu skanera: L, N, PE, −V, +V. Porównaj z etykietą. L, N i PE mają być za przegrodą, oba zaciski 5 V przed nią. Jeśli etykieta mówi co innego, nie podłączaj.\nGniazdo IEC wciśnij w tylną ściankę. Przewody 230 V tylko za przegrodą, w izolowanych konektorach, spięte opaskami do kotew.\nPE: z gniazda do zasilacza, do kolumny i przez wycięcie w przegrodzie do belki. Oczka mają leżeć wprost na aluminium, w wycięciach spodu: zeskrob pod nimi anodę. Kolejność od łba: płaska podkładka, ząbkowana, oczko. Śruba M6 × 12 nie może oprzeć się o dno rowka. Miernikiem sprawdź przejście od bolca PE do obu profili, po dokręceniu i ponownie po kilku tygodniach.\nNa koniec przykręć pomarańczową osłonę „230 V” nad zaciski L, N i PE (2 śruby M3). Drukuj ją z PETG V0.",
+   "moves": [
+    {
+     "add": "psu",
+     "on": "base_rear_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "psu_clip_a",
+      "psu_clip_c"
+     ],
+     "on": "psu",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "terminal_guard",
+     "on": "psu",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Bezpieczniki i przewody 5 V",
+   "note": "Trzy osobne odcinki, każdy z bezpiecznikiem tuż przy zasilaczu: lampa prawa 2 A, lampa lewa 2 A, USB 3 A. Bezpiecznik na przewodzie czerwonym (+5 V).\nZmierz oprawki, zanim wydrukujesz spód: gniazda są na szerokość ok. 11–12 mm.\nLampy: przez otwory w bocznych ściankach. USB: w tylnym rowku kolumny, z zapasem 60 cm u góry.",
+   "moves": [
+    {
+     "add": [
+      "fuse_1",
+      "fuse_2",
+      "fuse_3"
+     ],
+     "on": "base_rear_r",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Załóż osłony tylne",
+   "note": "8 śrub M3 × 10. Pod osłoną jest 230 V. Wtyczkę podłącz dopiero po sprawdzeniu połączeń przez osobę z uprawnieniami i przy przykręconych obu osłonach.",
+   "moves": [
+    {
+     "add": [
+      "cover_r",
+      "cover_l"
+     ],
+     "on": "base_rear_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć skrzydła boczne",
+   "note": "Przewód lampy przeciągnij przez kanał skrzydła.\nNasuń skrzydło na koniec belki: śruba M8 w belkę i 2 śruby M5 × 60 na wylot. Dokręć mocno: stal ściska warstwy druku.",
+   "moves": [
+    {
+     "add": "wing_r",
+     "on": "beam",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "wing_l",
+     "on": "beam",
+     "from": "-x",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "spacer_r",
+     "on": "wing_r",
+     "from": "+z"
+    },
+    {
+     "add": "spacer_l",
+     "on": "wing_l",
+     "from": "+z"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć zawiasy do belki",
+   "note": "Przez okienka w osłonie, w nakrętki T. Równo od środka: 200 mm do środka zawiasu.",
+   "moves": [
+    {
+     "add": [
+      "hinge_r",
+      "hinge_l"
+     ],
+     "on": "beam",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Zawieś zaciski tylne na zawiasach",
+   "note": "Zanim wydrukujesz zaciski tylne: nakręć na sprężynę gazową płaskie oczka i zmierz ją wysuniętą, między środkami otworów. Model zakłada 195 mm. Przy innej długości zmień parametr „Górne mocowanie siłownika” na 240 mm minus wynik.\nWtop inserty M4 w dolne szczęki i M6 w boczne ucha, włóż stalowe tulejki w ścianki.\nWsuń języki zacisków między policzki zawiasów, osie M5 z nakrętką samokontrującą, nie dokręcaj na sztywno.\nOpuść zaciski na płasko.",
+   "moves": [
+    {
+     "add": "lid",
+     "on": "hinge_r",
+     "from": "+z",
+     "up": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "lid_l",
+     "on": "hinge_l",
+     "from": "+z",
+     "up": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Skręć ramę szyby",
+   "note": "Zmierz szybę, zanim wydrukujesz zaciski: rama ma tylko ok. 0,5 mm luzu z każdej strony.\nWtop inserty M4 w zaciski, w języki łączników i w uchwyt. W zaciski narożne wtop od spodu insert M3 nad gniazdem, włóż magnes i przykręć go śrubą M3 × 8 stożkową.\nPołącz zaciski narożne z tylnymi i z uchwytem: 8 śrub M4 × 10 z zewnątrz. Rama ma leżeć płasko.",
+   "moves": [
+    {
+     "add": [
+      "magnet_r",
+      "magnet_l"
+     ],
+     "on": "base_front_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": [
+      "corner_r",
+      "corner_l"
+     ],
+     "on": "lid",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "handle",
+     "on": "corner_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Połóż szybę w zaciskach",
+   "note": "Ostrożnie: szyba waży ok. 4,8 kg, pracuj w rękawicach i we dwie osoby.\nNa dolne szczęki przyklej docięte paski porowatego EPDM 3 mm.\nPołóż szybę na uszczelkach, w środku ramy. Nie może dotykać siłą żadnej ścianki.",
+   "moves": [
+    {
+     "add": [
+      "seal_rear_r_lo",
+      "seal_rear_l_lo"
+     ],
+     "on": "lid",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "seal_corner_r_lo",
+      "seal_corner_l_lo",
+      "seal_handle_lo"
+     ],
+     "on": "corner_r",
+     "from": "+z"
+    },
+    {
+     "add": "glass",
+     "on": "seal_rear_r_lo",
+     "from": "+z",
+     "with": "hand"
+    }
+   ]
+  },
+  {
+   "title": "Dociśnij szybę nakładkami",
+   "note": "Na szybę górne paski EPDM, na nie nakładki.\nŚruby M4 × 20 przez nakładki i tulejki w inserty: dokręć, aż nakładka oprze się o tulejki. Pianka ściska się wtedy z 3 do 1,5 mm.\nJeśli idzie bardzo ciężko, uszczelka jest za twarda: nie dokręcaj na siłę.\nPrzed podniesieniem pociągnij uchwyt do siebie: szyba nie może się przesuwać.\nJeśli kiedyś będziesz wyjmować szybę, najpierw zdejmij sprężyny gazowe. Bez ciężaru szyby rama gwałtownie odskoczy.",
+   "moves": [
+    {
+     "add": [
+      "seal_rear_r_hi",
+      "seal_rear_l_hi",
+      "seal_corner_r_hi",
+      "seal_corner_l_hi",
+      "seal_handle_hi"
+     ],
+     "on": "glass",
+     "from": "+z"
+    },
+    {
+     "add": [
+      "cap_rear_r",
+      "cap_rear_l",
+      "cap_corner_r",
+      "cap_corner_l",
+      "handle_cap"
+     ],
+     "on": "glass",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Nasuń osłonę kolumny i wysięgnik",
+   "note": "Obie części z góry, na profil. Przewód USB przeciągnij kanałem do kieszeni na końcu wysięgnika.\nZe względu na druk otwory po lewej mają cienką skórkę: przebij ją śrubokrętem.\nSkręć 6 śrubami M6.\nBlokada szyby: wtop insert M4 obok otworu osi i wkręć w niego śrubę M4 × 20, ma wystawać ok. 14 mm. Hak załóż na śrubę M5 × 60 z nakrętką samokontrującą. Ma sam opadać na śrubę M4.",
+   "moves": [
+    {
+     "add": "column_skin",
+     "on": "upright",
+     "from": "+z"
+    },
+    {
+     "add": "arm",
+     "on": "upright",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "latch",
+     "on": "arm",
+     "from": "+x",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Przykręć skaner do blatu",
+   "note": "Zrób to, zanim pierwszy raz otworzysz szybę: otwarta szyba i wysięgnik mogą przechylić skaner do tyłu.\nPod dwa otwory z przodu podłóż stopki jako przekładki i wkręć 2 wkręty 4 × 35 mm. Pod blatem nie może być nic, w co trafią.",
+   "moves": [
+    {
+     "add": [
+      "foot_11",
+      "foot_12"
+     ],
+     "on": "base_front_r",
+     "from": "-z",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Załóż sprężyny gazowe",
+   "note": "Odboju jeszcze nie ma: bez niego szyba odchyla się o ok. 1° dalej i sprężyny wchodzą prawie bez nacisku.\nUNIS003 ma w zestawie końcówki kulowe, które się tu nie mieszczą. Odkręć je i nakręć płaskie oczka M6.\nWe dwie osoby: otwórz szybę, aż hak zaskoczy za pętlę na uchwycie, i dodatkowo przywiąż uchwyt do wysięgnika mocną taśmą.\nWkręcaj lub wykręcaj oczko, aż całkiem wysunięta sprężyna trafi na obie śruby M6. Nie ściskaj jej na siłę.\nCylindrem w dół, na dole tuleja między skrzydłem a oczkiem, podkładki po obu stronach. Dopiero potem zdejmij taśmę.\nPrzy demontażu tak samo: najpierw hak i taśma.",
+   "moves": [
+    {
+     "add": "strut_r",
+     "on": "wing_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "rod_r",
+     "on": "strut_r",
+     "from": [
+      0,
+      -0.9973,
+      0.0739
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "strut_l",
+     "on": "wing_l",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "rod_l",
+     "on": "strut_l",
+     "from": [
+      0,
+      -0.9973,
+      0.0739
+     ],
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Przyklej odbój i sprawdź blokadę",
+   "note": "Opuść szybę, przyklej odbój z TPU do noska wysięgnika i poczekaj, aż klej zwiąże.\nOtwórz szybę do końca: hak na wysięgniku ma sam zaskoczyć za pętlę na uchwycie. Zrób 20 prób i za każdym razem pociągnij uchwyt do siebie.\nNie wkładaj rąk pod szybę, dopóki nie zobaczysz, że hak trzyma. Same sprężyny gazowe trzymają słabo i lekkie trącenie może ją zamknąć.\nŻeby zamknąć: jedną ręką trzymaj uchwyt, kciukiem podnieś języczek haka i opuść szybę. Poniżej ok. 80° opada sama, więc jej nie puszczaj.",
+   "moves": [
+    {
+     "add": "bumper",
+     "on": "arm",
+     "from": "-y",
+     "glue": true
+    }
+   ]
+  },
+  {
+   "title": "Przykręć kontry i wyreguluj zatrzaski",
+   "note": "Wtop insert M3 w głowicę słupka i przykręć stalową kontrę.\nPrzy zamkniętej szybie między magnesem a kontrą ma zostać ok. 1 mm; podkładką M3 dobierz wysokość.",
+   "moves": [
+    {
+     "add": [
+      "strike_r",
+      "strike_l"
+     ],
+     "on": "base_front_r",
+     "from": "-y",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Złóż i załóż lampy",
+   "note": "Płytka LED na 4 śruby M3, złączem do tyłu. Przewód z kanału skrzydła przełóż za płytkę.\nDyfuzor zamyka oprawę od przodu. Oprawę przykręć od spodu 2 śrubami M4 × 20.\nNie zasłaniaj szczelin: tędy wychodzi ciepło.\nPo pierwszym uruchomieniu zmierz temperaturę płytki po 30 minutach. Powyżej 65 °C wyłącz lampy: PETG zaczyna wtedy mięknąć.",
+   "moves": [
+    {
+     "add": "lamp_r",
+     "on": "wing_r",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "leds_r",
+     "on": "lamp_r",
+     "from": [
+      -0.909,
+      0,
+      -0.416
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "diffuser_r",
+     "on": "lamp_r",
+     "from": [
+      -0.909,
+      0,
+      -0.416
+     ],
+     "by": "snap"
+    },
+    {
+     "add": "lamp_l",
+     "on": "wing_l",
+     "from": "+z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "leds_l",
+     "on": "lamp_l",
+     "from": [
+      0.909,
+      0,
+      -0.416
+     ],
+     "by": "screw",
+     "with": "screwdriver"
+    },
+    {
+     "add": "diffuser_l",
+     "on": "lamp_l",
+     "from": [
+      0.909,
+      0,
+      -0.416
+     ],
+     "by": "snap"
+    }
+   ]
+  },
+  {
+   "title": "Schowaj gniazdo USB w wysięgniku",
+   "note": "Podłącz przewód, wsuń płytkę od lewej, złączem do okienka po prawej.\nZmierz napięcie na gnieździe, potem zamknij pokrywkę.",
+   "moves": [
+    {
+     "add": "usb_socket",
+     "on": "arm",
+     "from": "-x"
+    },
+    {
+     "add": "usb_cover",
+     "on": "arm",
+     "from": "-x",
+     "by": "screw",
+     "with": "screwdriver"
+    }
+   ]
+  },
+  {
+   "title": "Załóż ramę i wkładkę na telefon",
+   "note": "Rama: 4 śruby M4 × 20 od spodu, zostaje na stałe.\nWkładka: 4 śruby M3 z góry, w podłużnych otworach. Inny telefon wymaga tylko innej wkładki.",
+   "moves": [
+    {
+     "add": "phone_frame",
+     "on": "arm",
+     "from": "-z",
+     "by": "screw",
+     "with": "hex_key"
+    },
+    {
+     "add": "phone_insert",
+     "on": "phone_frame",
+     "from": "-y",
+     "by": "screw",
+     "with": "hex_key"
+    }
+   ]
+  },
+  {
+   "title": "Włóż telefon i ustaw obiektyw",
+   "note": "Zmierz telefon, zanim wydrukujesz wkładkę.\nWsuń go od prawej, ekranem do góry. Przesuń wkładkę, aż obiektyw stanie nad środkiem szyby, i dokręć.",
+   "moves": [
+    {
+     "add": "phone",
+     "on": "phone_insert",
+     "from": "+x",
+     "with": "hand"
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+# KiCad: ustawienia lokalne, kopie i pliki tymczasowe
+*.kicad_prl
+*-backups/
+*.kicad_pcb-bak
+*.lck
+~*
+fp-info-cache
+# Python
+__pycache__/
+*.pyc
+# Office
+.~lock.*

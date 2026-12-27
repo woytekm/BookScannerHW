@@ -1,0 +1,14 @@
+partdown 3
+part "Tuleja sprężyny gazowej" {
+  material "1018 steel"
+  color "#9aa0a6"
+  bought
+  designation "Tulejka dystansowa stalowa Ø14 / Ø6,4 × 4,8 mm (albo 3 podkładki M6)"
+  // Coordinates are those of the whole scanner: x across, -y to the front, table top at z=30.
+
+  sketch plan on yz(329 mm) { ring = circle(d: 14 mm, center: [192 mm, 132 mm]) - circle(d: 6.4 mm, center: [192 mm, 132 mm]) }
+  ring = extrude(plan, 4.8 mm)
+
+  frame origin = place(origin: [0, 0, 0], z: [0, 0, 1], x: [1, 0, 0])
+  frame origin_y = place(origin: [0, 0, 0], z: [0, 0, 1], x: [0, 1, 0])
+}
