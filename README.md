@@ -35,3 +35,13 @@ Skaner do książek do samodzielnego zbudowania: otwarta książka do 2×A4 leż
 3. Wydrukuj części według [STL/README.md](STL/README.md).
 4. Zamów i polutuj płytki według [PCB/README.md](PCB/README.md).
 5. Złóż całość według [instrukcji montażu](docs/montaz.md).
+
+## Licencja
+
+Copyright © 2026 woytekm
+
+Projekt jest udostępniony na licencji [CERN-OHL-S v2](LICENSE) (SPDX: `CERN-OHL-S-2.0`). Możesz go budować, zmieniać i rozpowszechniać, także komercyjnie. Jeśli przekazujesz innym zmienioną wersję albo zbudowany skaner, musisz udostępnić jego pliki źródłowe na tej samej licencji. Wiążący jest tekst w pliku LICENSE.
+
+Projekt jest udostępniony bez żadnej gwarancji, w tym bez gwarancji przydatności do określonego celu.
+
+Źródło: https://github.com/woytekm/BookScannerHW
